@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <title>Shooter Arcade | GamyyTime</title>
+  <meta name="description" content="Play five quick canvas arcade games: Space Shooter, Target Practice, Balloon Pop, Invaders, and Turret Defense.">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <style>
+    :root { --bg: #14161c; --card: #1e222b; --ink: #eceff4; --mut: #9aa3b2; --acc: #818cf8; --line: #333949; box-sizing: border-box; padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
+    * { box-sizing: border-box; }
+    html { scroll-padding-top: env(safe-area-inset-top, 0px); }
+    body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+    main { max-width: 420px; margin: 0 auto; padding: 20px 16px 40px; text-align: center; }
+    h1 { margin: 0 0 12px; font-size: 1.5rem; }
+    nav { display: none; flex-wrap: wrap; justify-content: center; gap: 6px; margin-bottom: 14px; }
+    nav button { padding: 7px 11px; border: 1px solid var(--line); border-radius: 10px; background: var(--card); color: var(--ink); font: inherit; font-size: .9rem; cursor: pointer; }
+    nav button.on { border-color: var(--acc); background: var(--acc); color: #fff; }
+    canvas { display: block; width: 100%; max-width: 360px; aspect-ratio: 3 / 4; margin: 0 auto; border: 1px solid var(--line); border-radius: 14px; background: #0b0f1e; touch-action: none; cursor: crosshair; }
+    p { margin: 10px 0 0; color: var(--mut); font-size: .9rem; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1 id="game-title" data-testid="shooter-game-heading">Shooter Arcade</h1>
+    <nav id="tabs" aria-label="Choose a shooter game"></nav>
+    <canvas id="cv" width="360" height="480" aria-label="Arcade game playfield" data-testid="shooter-game-canvas"></canvas>
+    <p id="hint" data-testid="shooter-game-controls"></p>
+  </main>
+  <script>
+    const cv = document.getElementById('cv'), cx = cv.getContext('2d'), W = 360, H = 480;
+    const rnd = (a, b) => a + Math.random() * (b - a), dist = (a, b, c, d) => Math.hypot(a - c, b - d);
+    let g = 0, S, state = 'ready', score = 0, lives = 3, endT = 0, best = [0, 0, 0, 0, 0], last = 0;
+    const P = { x: 180, y: 300, down: false }, keys = {};
+
+    const games = [
+      {
+        n: 'Space Shooter', h: 'Drag or use arrow keys to move. Your ship fires automatically.',
+        init: () => ({ bl: [], en: [], cd: 0, sp: 0, x: 180 }),
+        up(dt) {
+          S.x = P.x; S.cd -= dt; if (S.cd <= 0) { S.bl.push({ x: S.x, y: 420 }); S.cd = .25; }
+          S.sp -= dt; if (S.sp <= 0) { S.en.push({ x: rnd(20, 340), y: -20, v: rnd(70, 110) + score }); S.sp = Math.max(.35, 1 - score / 100); }
+          S.bl.forEach(b => b.y -= 420 * dt); S.en.forEach(e => e.y += e.v * dt);
+          for (const e of S.en) {
+            for (const b of S.bl) if (!b.d && Math.abs(b.x - e.x) < 16 && Math.abs(b.y - e.y) < 16) { e.d = b.d = 1; score++; }
+            if (!e.d && (e.y > H || (Math.abs(e.x - S.x) < 18 && Math.abs(e.y - 430) < 18))) { e.d = 1; lives--; }
+          }
+          S.bl = S.bl.filter(b => !b.d && b.y > -10); S.en = S.en.filter(e => !e.d);
+        },
+        dr() {
+          cx.fillStyle = '#38bdf8'; cx.beginPath(); cx.moveTo(S.x, 412); cx.lineTo(S.x - 16, 445); cx.lineTo(S.x + 16, 445); cx.fill();
+          cx.fillStyle = '#fde047'; S.bl.forEach(b => cx.fillRect(b.x - 2, b.y - 8, 4, 12));
+          cx.fillStyle = '#f87171'; S.en.forEach(e => { cx.beginPath(); cx.moveTo(e.x, e.y + 14); cx.lineTo(e.x - 14, e.y - 12); cx.lineTo(e.x + 14, e.y - 12); cx.fill(); });
+        },
+      },
+      {
+        n: 'Target Practice', h: 'Tap or click the targets before they shrink away. 30 seconds.',
+        init: () => ({ t: 30, sp: 0, ts: [] }), over: () => S.t <= 0,
+        up(dt) { S.t -= dt; S.sp -= dt; if (S.sp <= 0) { S.ts.push({ x: rnd(40, 320), y: rnd(70, 430), a: 0, l: 1.6 }); S.sp = .6; } S.ts.forEach(t => t.a += dt); S.ts = S.ts.filter(t => t.a < t.l); },
+        click() { for (let i = S.ts.length - 1; i >= 0; i--) { const t = S.ts[i]; if (dist(P.x, P.y, t.x, t.y) < rad(t) + 6) { S.ts.splice(i, 1); score++; return; } } },
+        hud: () => 'Time ' + Math.max(0, Math.ceil(S.t)),
+        dr() { S.ts.forEach(t => { const r = rad(t); [['#ef4444', 1], ['#fff', .66], ['#ef4444', .33]].forEach(([c, k]) => { cx.fillStyle = c; cx.beginPath(); cx.arc(t.x, t.y, r * k, 0, 7); cx.fill(); }); }); },
+      },
+      {
+        n: 'Balloon Pop', h: 'Pop the balloons before they float away. Miss 3 and it is over.',
+        init: () => ({ bs: [], sp: 0 }),
+        up(dt) {
+          S.sp -= dt; if (S.sp <= 0) { S.bs.push({ x: rnd(30, 330), y: 510, v: rnd(60, 100) + score * 1.5, c: Math.floor(rnd(0, 360)) }); S.sp = Math.max(.4, 1.1 - score / 60); }
+          S.bs.forEach(b => { b.y -= b.v * dt; if (b.y < -35) { b.d = 1; lives--; } }); S.bs = S.bs.filter(b => !b.d);
+        },
+        click() { for (let i = S.bs.length - 1; i >= 0; i--) if (dist(P.x, P.y, S.bs[i].x, S.bs[i].y) < 30) { S.bs.splice(i, 1); score++; return; } },
+        dr() { S.bs.forEach(b => { cx.strokeStyle = '#cbd5e1'; cx.beginPath(); cx.moveTo(b.x, b.y + 26); cx.lineTo(b.x, b.y + 55); cx.stroke(); cx.fillStyle = 'hsl(' + b.c + ',80%,60%)'; cx.beginPath(); cx.ellipse(b.x, b.y, 20, 26, 0, 0, 7); cx.fill(); }); },
+      },
+      {
+        n: 'Invaders', h: 'Drag or use arrow keys to move. Hold or press Space to shoot.',
+        init: () => { S = { x: 180, al: [], dir: 1, b: null, bm: [], wave: 1 }; wave(); return S; },
+        up(dt) {
+          S.x = P.x; if ((P.down || keys[' ']) && !S.b) S.b = { x: S.x, y: 420 };
+          if (S.b) { S.b.y -= 450 * dt; if (S.b.y < 0) S.b = null; }
+          const sp = 30 + S.wave * 10 + (24 - S.al.length) * 4; let edge = false;
+          S.al.forEach(a => { a.x += S.dir * sp * dt; if (a.x > 340 || a.x < 20) edge = true; });
+          if (edge) { S.dir *= -1; S.al.forEach(a => { a.y += 16; a.x += S.dir * 4; }); }
+          if (S.al.length && Math.random() < dt * (.7 + S.wave * .2)) { const a = S.al[Math.floor(Math.random() * S.al.length)]; S.bm.push({ x: a.x, y: a.y }); }
+          S.bm.forEach(m => { m.y += 170 * dt; if (m.y > 420 && m.y < 450 && Math.abs(m.x - S.x) < 18) { m.d = 1; lives--; } else if (m.y > H) m.d = 1; }); S.bm = S.bm.filter(m => !m.d);
+          if (S.b) for (const a of S.al) if (Math.abs(a.x - S.b.x) < 16 && Math.abs(a.y - S.b.y) < 12) { a.d = 1; S.b = null; score++; break; }
+          S.al = S.al.filter(a => !a.d); if (S.al.some(a => a.y > 405)) lives = 0;
+          if (!S.al.length) { S.wave++; score += 5; wave(); }
+        },
+        dr() {
+          cx.fillStyle = '#38bdf8'; cx.fillRect(S.x - 16, 430, 32, 12); cx.fillRect(S.x - 3, 422, 6, 10);
+          cx.fillStyle = '#4ade80'; S.al.forEach(a => { cx.fillRect(a.x - 14, a.y - 9, 28, 16); cx.fillStyle = '#0b0f1e'; cx.fillRect(a.x - 8, a.y - 4, 5, 5); cx.fillRect(a.x + 3, a.y - 4, 5, 5); cx.fillStyle = '#4ade80'; });
+          cx.fillStyle = '#fde047'; if (S.b) cx.fillRect(S.b.x - 2, S.b.y - 8, 4, 14);
+          cx.fillStyle = '#f87171'; S.bm.forEach(m => cx.fillRect(m.x - 2, m.y - 6, 4, 12));
+        },
+      },
+      {
+        n: 'Turret Defense', h: 'Aim with your finger or mouse. Hold to fire. Stop enemies reaching the centre.',
+        init: () => ({ bl: [], en: [], sp: 0, cd: 0 }),
+        up(dt) {
+          S.cd -= dt; if (P.down && S.cd <= 0) { const a = Math.atan2(P.y - 240, P.x - 180); S.bl.push({ x: 180, y: 240, vx: Math.cos(a) * 420, vy: Math.sin(a) * 420, l: 1 }); S.cd = .22; }
+          S.sp -= dt; if (S.sp <= 0) { const a = rnd(0, 6.28); S.en.push({ x: 180 + Math.cos(a) * 290, y: 240 + Math.sin(a) * 290 }); S.sp = Math.max(.35, 1.1 - score / 60); }
+          S.bl.forEach(b => { b.x += b.vx * dt; b.y += b.vy * dt; b.l -= dt; }); const v = 45 + score * 1.2;
+          for (const e of S.en) {
+            const a = Math.atan2(240 - e.y, 180 - e.x); e.x += Math.cos(a) * v * dt; e.y += Math.sin(a) * v * dt;
+            for (const b of S.bl) if (!b.d && dist(b.x, b.y, e.x, e.y) < 15) { b.d = e.d = 1; score++; }
+            if (!e.d && dist(e.x, e.y, 180, 240) < 20) { e.d = 1; lives--; }
+          }
+          S.bl = S.bl.filter(b => !b.d && b.l > 0); S.en = S.en.filter(e => !e.d);
+        },
+        dr() {
+          const a = Math.atan2(P.y - 240, P.x - 180); cx.save(); cx.translate(180, 240); cx.rotate(a); cx.fillStyle = '#38bdf8'; cx.fillRect(0, -5, 28, 10); cx.restore();
+          cx.beginPath(); cx.arc(180, 240, 14, 0, 7); cx.fill();
+          cx.fillStyle = '#fde047'; S.bl.forEach(b => { cx.beginPath(); cx.arc(b.x, b.y, 4, 0, 7); cx.fill(); });
+          cx.fillStyle = '#f87171'; S.en.forEach(e => { cx.beginPath(); cx.arc(e.x, e.y, 12, 0, 7); cx.fill(); });
+        },
+      },
+    ];
+
+    const rad = t => 8 + 30 * (1 - t.a / t.l);
+    function wave() { S.al = []; for (let r = 0; r < 4; r++) for (let c = 0; c < 6; c++) S.al.push({ x: 50 + c * 46, y: 60 + r * 34 }); }
+
+    const tabs = document.getElementById('tabs');
+    games.forEach((o, i) => { const b = document.createElement('button'); b.textContent = o.n; b.dataset.testid = 'shooter-mode-tab-' + i; b.onclick = () => pick(i); tabs.appendChild(b); });
+    function pick(i) {
+      g = i; state = 'ready'; S = games[g].init(); score = 0; lives = 3;
+      [...tabs.children].forEach((b, k) => b.classList.toggle('on', k === i));
+      document.getElementById('game-title').textContent = games[i].n;
+      document.getElementById('hint').textContent = games[i].h;
+    }
+    function start() { if (state === 'over' && performance.now() - endT < 500) return; score = 0; lives = 3; S = games[g].init(); state = 'play'; P.down = false; }
+    function pos(e) { const r = cv.getBoundingClientRect(); P.x = (e.clientX - r.left) * W / r.width; P.y = (e.clientY - r.top) * H / r.height; }
+    cv.addEventListener('pointerdown', e => { e.preventDefault(); pos(e); if (state !== 'play') { start(); return; } P.down = true; if (games[g].click) games[g].click(); });
+    cv.addEventListener('pointermove', e => pos(e));
+    addEventListener('pointerup', () => P.down = false);
+    addEventListener('keydown', e => { if (['ArrowLeft', 'ArrowRight', ' '].includes(e.key)) e.preventDefault(); keys[e.key] = true; if ((e.key === ' ' || e.key === 'Enter') && state !== 'play') start(); });
+    addEventListener('keyup', e => keys[e.key] = false);
+
+    function txt(s, y, sz, c) { cx.fillStyle = c || '#fff'; cx.font = 'bold ' + sz + 'px system-ui,sans-serif'; cx.textAlign = 'center'; cx.fillText(s, 180, y); }
+    function frame(t) {
+      const dt = Math.min(.05, (t - last) / 1000 || 0); last = t;
+      cx.fillStyle = '#0b0f1e'; cx.fillRect(0, 0, W, H);
+      cx.fillStyle = '#ffffff55'; for (let i = 0; i < 30; i++) cx.fillRect((i * 97) % W, (i * 53 + t / 40 * (1 + i % 3)) % H, 2, 2);
+      if (state === 'play') {
+        if (g === 0 || g === 3) { if (keys.ArrowLeft) P.x -= 300 * dt; if (keys.ArrowRight) P.x += 300 * dt; P.x = Math.max(16, Math.min(344, P.x)); }
+        games[g].up(dt);
+        if (lives <= 0 || (games[g].over && games[g].over())) {
+          state = 'over'; endT = performance.now(); best[g] = Math.max(best[g], score);
+          if (window.parent !== window) window.parent.postMessage({ source: 'gamyytime-shooting-arcade', type: 'game-over', gameIndex: g, score }, window.location.origin);
+        }
+      }
+      if (state !== 'ready') games[g].dr();
+      if (state !== 'ready') {
+        cx.textAlign = 'left'; cx.fillStyle = '#fff'; cx.font = 'bold 16px system-ui,sans-serif'; cx.fillText('Score ' + score, 10, 22);
+        cx.textAlign = 'right'; cx.fillText(games[g].hud ? games[g].hud() : '♥'.repeat(Math.max(0, lives)), 350, 22);
+      }
+      if (state === 'play' && (g === 1 || g === 2 || g === 4)) { cx.strokeStyle = '#fff'; cx.beginPath(); cx.arc(P.x, P.y, 10, 0, 7); cx.moveTo(P.x - 15, P.y); cx.lineTo(P.x + 15, P.y); cx.moveTo(P.x, P.y - 15); cx.lineTo(P.x, P.y + 15); cx.stroke(); }
+      if (state !== 'play') {
+        cx.fillStyle = '#0b0f1eb8'; cx.fillRect(0, 0, W, H); txt(state === 'ready' ? games[g].n : 'Game over', 200, 30);
+        if (state === 'over') txt('Score ' + score + '  ·  Best ' + best[g], 240, 18, '#fde047');
+        txt(state === 'ready' ? 'Tap to start' : 'Tap to play again', 290, 18, '#38bdf8');
+      }
+      requestAnimationFrame(frame);
+    }
+    const requestedMode = Number(new URLSearchParams(window.location.search).get('mode'));
+    pick(Number.isInteger(requestedMode) && requestedMode >= 0 && requestedMode < games.length ? requestedMode : 0);
+    requestAnimationFrame(frame);
+  </script>
+</body>
+</html>

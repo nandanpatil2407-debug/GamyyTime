@@ -1,0 +1,441 @@
+{
+  "original_problem_statement": "# Project: GamyyTime – Modern HTML5 Gaming Platform\n\nUpgrade my existing gaming website into a professional, modern, colorful and responsive online gaming platform named **GamyyTime**.\n\n## 1. Brand Identity\n\nBrand Name: GamyyTime\nTagline: \"Unlimited Fun, One Click Away.\"\n\nUse my provided GamyyTime gaming controller logo as the official brand logo.\n\nBrand color palette:\n- Dark background: #17152D\n- Primary purple: #7C3AED\n- Cyan: #06B6D4\n- Yellow: #FACC15\n- Pink: #F472B6\n- White: #FFFFFF\n\nDesign style: Modern, colorful, playful, premium gaming experience.\n\nUse rounded cards, attractive gradients, smooth animations, subtle shadows and professional typography.\n\n## 2. Important Instructions\n\n- First inspect my existing project and understand its current structure.\n- Upgrade the existing website instead of creating an unrelated new project.\n- Preserve all existing working games and their functionality.\n- Do not remove existing features.\n- Fix bugs and improve performance.\n- Make the website mobile-friendly and desktop-friendly.\n- Keep the implementation simple and maintainable.\n- Prefer free technologies and services.\n\n## 3. Homepage Design\n\nCreate a professional gaming homepage with:\n\n- Navigation bar with GamyyTime logo.\n- Home, All Games, Categories, About Us and Contact Us.\n- Search games functionality.\n- Hero section with the heading:\n\n  \"Welcome to GamyyTime\"\n\n  \"Unlimited Fun, One Click Away.\"\n\n- Call-to-action button: Explore Games.\n- Featured Games section.\n- Popular Games section.\n- Recently Added Games section.\n- Game categories.\n- Footer with useful links and social media icons.\n\n## 4. Existing Games\n\nKeep all five existing games playable:\n\n1. Tic-Tac-Toe\n2. Guess the Number\n3. Memory Match\n4. Snake\n5. Whack-a-Mole\n\nFor every game:\n- Create a separate game page or playable game view.\n- Add a Play Now button.\n- Add game instructions.\n- Add a restart button.\n- Display scores wherever appropriate.\n- Support keyboard and mobile touch controls.\n- Ensure games work without downloading anything.\n- Add a back-to-games button.\n\n## 5. New Features\n\nAdd these features where practical:\n\n- Game search.\n- Game categories.\n- Favorites or bookmarks using localStorage.\n- Recently played games.\n- Responsive game cards.\n- Light and dark theme support.\n- Basic leaderboard using local storage where appropriate.\n- Loading states and friendly error messages.\n\nDo not introduce unnecessary login or payment systems.\n\n## 6. Advertising Preparation\n\nMy business model is free-to-play games with advertising revenue.\n\nPrepare the website for future Google AdSense integration.\n\nRequirements:\n- Create dedicated advertisement placement containers.\n- Keep advertisements outside active gameplay areas.\n- Do not use fake ads or fake advertisement scripts.\n- Do not implement automatic or forced ad clicks.\n- Do not integrate unapproved third-party ad scripts.\n- Keep the website usable without advertisements.\n\n## 7. SEO and Performance\n\nImplement:\n- Unique page titles and meta descriptions.\n- Semantic HTML.\n- Open Graph metadata.\n- Sitemap.xml.\n- Robots.txt.\n- Descriptive game page URLs.\n- Optimized images.\n- Fast loading.\n- Mobile responsiveness.\n- Accessible buttons and navigation.\n\n## 8. Important Pages\n\nCreate:\n- About Us\n- Contact Us\n- Privacy Policy\n- Terms and Conditions\n\nKeep these pages accurate. Do not invent business registration details or contact information.\n\n## 9. Technical Requirements\n\n- Preserve the existing technology stack wherever possible.\n- Prefer HTML, CSS and JavaScript for browser games.\n- Use reusable components if the existing project uses a framework.\n- Keep game logic separate from website navigation.\n- Avoid unnecessary paid APIs.\n- Ensure the website can be deployed using a free static hosting platform if its architecture allows it.\n- Do not expose API keys or secret credentials.\n\n## 10. Final Testing\n\nBefore completing the work:\n\n1. Test all five existing games.\n2. Test navigation and game search.\n3. Test mobile responsiveness.\n4. Test keyboard and touch controls.\n5. Check browser console errors.\n6. Check all internal links.\n7. Verify that no existing game functionality has been broken.\n\n## Final Goal\n\nDeliver a polished, professional, production-ready GamyyTime gaming website that provides a fun browser gaming experience and can grow into an advertising-supported gaming business.\n\nDo not just provide a design preview. Implement the changes in my existing project and verify the working functionality.",
+  "user_choices": [
+    "Brand Name: GamyyTime",
+    "Tagline: 'Unlimited Fun, One Click Away.'",
+    "Brand color palette: Dark background #17152D, Primary purple #7C3AED, Cyan #06B6D4, Yellow #FACC15, Pink #F472B6, White #FFFFFF",
+    "Design style: Modern, colorful, playful, premium gaming experience.",
+    "Use rounded cards, attractive gradients, smooth animations, subtle shadows and professional typography.",
+    "Yes, build all five (all five games from scratch; project inspection found no existing game files)",
+    "Yes, use the temporary text logo",
+    "no (no additional integrations)"
+  ],
+  "key_functionalities": [
+    "responsive game portal/homepage",
+    "game catalog with search and categories",
+    "five playable HTML5-style games in React (Tic-Tac-Toe, Guess the Number, Memory Match, Snake, Whack-a-Mole)",
+    "favorites and bookmarks via localStorage",
+    "recently played games drawer/section via localStorage",
+    "recent-score leaderboard via localStorage",
+    "light and dark theme support with persistent toggle",
+    "dedicated informational pages (About Us, Contact Us, Privacy Policy, Terms & Conditions)",
+    "compliant external ad containers outside gameplay zones for Google AdSense readiness",
+    "SEO metadata, descriptive game routes (/game/:id), sitemap.xml and robots.txt"
+  ],
+  "app_type": "hybrid_fullstack",
+  "archetype": "ARCHETYPE 7: ELECTRIC & NEON (Future, Playful, Premium Arcade Speed) with Dark #17152D Base and Light Theme Studio Variant",
+  "theme_strategy": {
+    "default_theme": "dark",
+    "supports_toggle": true,
+    "dark_mode": {
+      "background": "#17152D",
+      "surface": "#211E3F",
+      "surface_elevated": "#2B2752",
+      "surface_glass": "rgba(33, 30, 63, 0.82)",
+      "border": "rgba(255, 255, 255, 0.12)",
+      "border_highlight": "rgba(124, 58, 237, 0.45)",
+      "text_primary": "#FFFFFF",
+      "text_secondary": "#C4B5FD",
+      "text_muted": "#94A3B8"
+    },
+    "light_mode": {
+      "background": "#F8FAFC",
+      "surface": "#FFFFFF",
+      "surface_elevated": "#F1F5F9",
+      "surface_glass": "rgba(255, 255, 255, 0.88)",
+      "border": "#E2E8F0",
+      "border_highlight": "rgba(124, 58, 237, 0.25)",
+      "text_primary": "#0F172A",
+      "text_secondary": "#475569",
+      "text_muted": "#64748B"
+    }
+  },
+  "brand_palette": {
+    "primary_purple": "#7C3AED",
+    "primary_purple_hover": "#6D28D9",
+    "cyan": "#06B6D4",
+    "cyan_hover": "#0891B2",
+    "yellow": "#FACC15",
+    "yellow_hover": "#EAB308",
+    "pink": "#F472B6",
+    "pink_hover": "#EC4899",
+    "dark_bg": "#17152D",
+    "white": "#FFFFFF",
+    "gradient_brand": "linear-gradient(135deg, #7C3AED 0%, #06B6D4 50%, #F472B6 100%)",
+    "gradient_arcade_glow": "linear-gradient(90deg, rgba(124,58,237,0.3) 0%, rgba(6,182,212,0.2) 50%, rgba(244,114,182,0.3) 100%)"
+  },
+  "typography": {
+    "font_heading": "'Space Grotesk Variable', sans-serif",
+    "font_body": "'Geist Variable', sans-serif",
+    "font_arcade_mono": "'JetBrains Mono Variable', monospace",
+    "hierarchy": {
+      "h1_hero": "text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight leading-none",
+      "h2_section": "text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight",
+      "h3_card_title": "text-xl sm:text-2xl font-bold tracking-tight",
+      "h4_widget": "text-lg sm:text-xl font-semibold",
+      "body": "text-base leading-relaxed text-slate-300 dark:text-slate-300",
+      "caption": "text-xs font-semibold uppercase tracking-[0.18em]"
+    }
+  },
+  "navigation_and_header": {
+    "type": "Crystal Glass Sticky Header",
+    "classes": "sticky top-0 z-50 backdrop-blur-xl bg-[#17152D]/85 dark:bg-[#17152D]/85 border-b border-white/10 px-4 lg:px-8 py-3.5 transition-colors",
+    "elements": {
+      "brand_logo": "Controller icon with neon cyan & pink accent + 'GamyyTime' gradient text badge ('Unlimited Fun, One Click Away' tooltip)",
+      "desktop_nav_links": [
+        { "name": "Home", "path": "/", "test_id": "nav-link-home" },
+        { "name": "All Games", "path": "/games", "test_id": "nav-link-all-games" },
+        { "name": "Categories", "path": "/categories", "test_id": "nav-link-categories" },
+        { "name": "Leaderboard", "path": "/leaderboard", "test_id": "nav-link-leaderboard" },
+        { "name": "About Us", "path": "/about", "test_id": "nav-link-about" },
+        { "name": "Contact", "path": "/contact", "test_id": "nav-link-contact" }
+      ],
+      "actions": {
+        "search_trigger": "Quick search input with keyboard shortcut tooltip (CMD/CTRL+K)",
+        "favorites_drawer_trigger": "Bookmark button showing count badge (data-testid='nav-favorites-btn')",
+        "theme_toggle": "Sun/Moon toggle switching dark/light with sound/haptic microfeedback (data-testid='theme-toggle-btn')",
+        "explore_cta": "Gradient pill button 'Play Random' or 'Explore Games' (data-testid='nav-explore-cta')"
+      },
+      "mobile_menu": "Sheet/Drawer trigger with all category shortcuts, favorites list, and policy links"
+    }
+  },
+  "screen_layouts": {
+    "homepage": {
+      "hero_section": {
+        "headline": "Welcome to GamyyTime",
+        "subheadline": "Unlimited Fun, One Click Away.",
+        "layout": "Asymmetric hero with Left Content column (Headline, badges, search bar, 'Explore Games' & 'Surprise Me' CTAs, quick-stats pills) and Right Interactive 3D/Neon Game Showcase card showing active game previews and neon controller graphic.",
+        "badges": [
+          "100% Free HTML5 Games",
+          "No Downloads Required",
+          "Instant Local Leaderboard"
+        ],
+        "primary_cta": {
+          "label": "Explore Games",
+          "target": "#games-catalog",
+          "test_id": "hero-explore-games-cta"
+        },
+        "secondary_cta": {
+          "label": "Surprise Me (Instant Play)",
+          "target": "random_game",
+          "test_id": "hero-surprise-me-cta"
+        }
+      },
+      "quick_stats_ribbon": {
+        "stats": [
+          { "label": "Browser Games", "value": "5 Handcrafted Classics", "highlight": "100% Free" },
+          { "label": "Active Players", "value": "Instant Play", "highlight": "Zero Latency" },
+          { "label": "Control Modes", "value": "Touch & Keyboard", "highlight": "Any Device" }
+        ]
+      },
+      "featured_games_section": {
+        "title": "Featured Games",
+        "badge": "STAFF PICKS",
+        "layout": "Bento Tetris Grid: 1 dominant wide card for Snake Arcade, 2 tall cards for Memory Match and Whack-a-Mole, 2 companion cards for Tic-Tac-Toe and Guess the Number."
+      },
+      "categories_section": {
+        "title": "Browse by Category",
+        "categories": [
+          { "id": "all", "name": "All Games", "icon": "Gamepad2", "color": "#7C3AED" },
+          { "id": "arcade", "name": "Arcade Action", "icon": "Zap", "color": "#06B6D4" },
+          { "id": "puzzle", "name": "Puzzle & Logic", "icon": "Brain", "color": "#FACC15" },
+          { "id": "classic", "name": "Retro Classics", "icon": "Flame", "color": "#F472B6" },
+          { "id": "quick", "name": "Quick Play", "icon": "Clock", "color": "#10B981" }
+        ]
+      },
+      "popular_and_recent_tabs": {
+        "title": "Trending on GamyyTime",
+        "tabs": ["Popular Games", "Recently Added", "Your Favorites", "Recently Played"],
+        "empty_state_action": "Play your first game now to record high scores and bookmarks!"
+      },
+      "ad_banner_slot_homepage": {
+        "type": "AdSense Ready Container",
+        "placement": "Sub-hero leaderboard banner & mid-page native banner",
+        "test_id": "ad-container-home-leaderboard",
+        "spec": "Clearly outlined with border-dashed border-white/10 bg-white/[0.02] rounded-2xl p-4 text-center with 'Advertisement' discrete label, strictly outside interactive game cards"
+      }
+    },
+    "game_play_screen": {
+      "route": "/game/:gameId",
+      "layout_architecture": "Command Center View with 3 distinct zones: Left Sidebar (Instructions, High Scores, Keybinds), Center Playable Stage (Responsive Canvas/DOM stage with HUD header, Restart & Fullscreen buttons), Right Zone (Upcoming Games & Non-intrusive Safe Ad Container).",
+      "hud_header": {
+        "elements": [
+          "Back to Games button (data-testid='game-back-btn')",
+          "Current Game Title & Category Badge",
+          "Live Score & Personal Best (High Score) Display",
+          "Favorite / Bookmark Toggle Heart Icon (data-testid='game-favorite-toggle')",
+          "Sound Mute/Unmute Toggle",
+          "Restart / Reset Game Button (data-testid='game-restart-btn')"
+        ]
+      },
+      "controls_overlay": {
+        "keyboard_shortcuts": "Displayed underneath game stage (Arrow keys, WASD, Space, Click)",
+        "mobile_dpad": "On touch screens, renders an on-screen tactile virtual D-pad for Snake and touch-targets for Whack-a-Mole and Tic-Tac-Toe."
+      },
+      "game_instructions_accordion": {
+        "sections": ["How to Play", "Rules & Scoring", "Tips for High Score"]
+      },
+      "game_leaderboard_widget": {
+        "title": "Local Hall of Fame",
+        "source": "localStorage key: gamyytime_scores_{gameId}",
+        "features": ["Top 5 scores with player nickname prompt", "Timestamp", "Clear local scores button"]
+      },
+      "ad_safety_spec": "STRICT RULE: Advertisements are placed in the Right Sidebar (300x250 medium rectangle) or below the stage. Zero ad scripts or overlays on top of the game canvas or touch control zones."
+    },
+    "informative_pages": {
+      "about_us": "GamyyTime brand story, mission of lightweight web gaming without predatory paywalls, technology stack details, and commitment to privacy.",
+      "contact_us": "Interactive contact form (Name, Email, Message, Game Suggestion dropdown) with local feedback validation, FAQ accordion, and direct response guidelines.",
+      "privacy_policy": "Comprehensive GDPR and Google AdSense compliant policy detailing cookies, local storage usage, advertising disclosures, and zero personal data collection policy.",
+      "terms_conditions": "Clear terms of fair use, intellectual property statement, disclaimer of warranties, and rules for browser gaming."
+    }
+  },
+  "the_five_games_spec": {
+    "tic_tac_toe": {
+      "id": "tic-tac-toe",
+      "name": "Neon Tic-Tac-Toe",
+      "category": "classic",
+      "description": "The immortal strategy showdown enhanced with neon glowing grids and smart AI difficulty modes.",
+      "modes": ["Player vs AI (Easy / Master)", "Pass & Play (2 Players)"],
+      "features": ["Neon X (Cyan) and O (Pink) glowing vectors", "Win-line dynamic SVG animation", "Round win/tie tracker", "Instant rematch button"],
+      "test_ids": {
+        "board": "tic-tac-toe-board",
+        "cell": "tic-tac-toe-cell-",
+        "status": "tic-tac-toe-status",
+        "restart": "tic-tac-toe-restart"
+      }
+    },
+    "guess_the_number": {
+      "id": "guess-the-number",
+      "name": "Cyber Guess: 1 to 100",
+      "category": "puzzle",
+      "description": "Crack the vault code with precision deduction, hot/cold thermal feedback, and attempt counters.",
+      "modes": ["Casual (1-50)", "Classic (1-100)", "Cyber Vault (1-500)"],
+      "features": ["Visual thermal slider indicator (Higher/Lower)", "Remaining attempts counter (Heart icons)", "History of guesses with proximity hints", "Score based on remaining attempts and speed"],
+      "test_ids": {
+        "input": "guess-number-input",
+        "submit": "guess-number-submit-btn",
+        "feedback": "guess-number-feedback",
+        "attempts": "guess-number-attempts-left"
+      }
+    },
+    "memory_match": {
+      "id": "memory-match",
+      "name": "Synthwave Memory Match",
+      "category": "puzzle",
+      "description": "Test your neural recall by flipping cybernetic cards to discover matching retro gaming icons.",
+      "grid_sizes": ["4x3 (12 cards - Quick)", "4x4 (16 cards - Classic)", "6x4 (24 cards - Challenge)"],
+      "features": ["3D Card flip animation with CSS preserve-3d", "Timer & Move counter", "Star rating calculation (3 stars for optimal moves)", "Particle burst on match"],
+      "test_ids": {
+        "grid": "memory-match-grid",
+        "card": "memory-card-",
+        "moves": "memory-moves-counter",
+        "timer": "memory-timer-display"
+      }
+    },
+    "snake": {
+      "id": "snake",
+      "name": "Hyper Snake 2D",
+      "category": "arcade",
+      "description": "Guide the glowing neon serpent, harvest cyber-orbs, avoid self-collision and race for the global high score.",
+      "features": ["Smooth 60FPS responsive canvas with grid overlay", "Special golden orbs and speed multipliers", "Keyboard controls (Arrows, WASD) + Virtual Mobile D-Pad", "Dynamic snake body glow with tail tapering", "Pause (Space/P) and instant restart"],
+      "test_ids": {
+        "canvas": "snake-game-canvas",
+        "score": "snake-score-display",
+        "pause_btn": "snake-pause-btn",
+        "mobile_dpad": "snake-virtual-dpad"
+      }
+    },
+    "whack_a_mole": {
+      "id": "whack-a-mole",
+      "name": "Whack-A-Cyber-Mole",
+      "category": "arcade",
+      "description": "Hone your reflexes as holographic mischievous cyber-moles pop out of energy conduits.",
+      "features": ["3x3 or 4x3 energy conduits with particle sparks", "30-second rapid blitz round", "Golden Mole (+50 pts) vs Glitch Mole (-20 pts)", "Whack hammer cursor and touch-friendly burst targets", "Combo streak multiplier indicator"],
+      "test_ids": {
+        "arena": "whack-mole-arena",
+        "hole": "whack-mole-hole-",
+        "score": "whack-mole-score",
+        "time_left": "whack-mole-timer"
+      }
+    }
+  },
+  "local_storage_schema": {
+    "favorites": {
+      "key": "gamyytime_favorites",
+      "type": "string[]",
+      "example": "[\"snake\", \"memory-match\"]"
+    },
+    "recent_played": {
+      "key": "gamyytime_recent_played",
+      "type": "{ gameId: string, timestamp: number }[]"
+    },
+    "leaderboard": {
+      "key": "gamyytime_leaderboard",
+      "type": "Record<gameId, { name: string, score: number, date: string }[]>",
+      "example": "{ \"snake\": [{ \"name\": \"Player1\", \"score\": 240, \"date\": \"2026-12-01\" }] }"
+    },
+    "theme": {
+      "key": "gamyytime_theme",
+      "type": "'dark' | 'light'"
+    }
+  },
+  "advertising_preparation_system": {
+    "containers": [
+      {
+        "id": "ad-home-leaderboard",
+        "size": "728x90 desktop / 320x50 mobile",
+        "location": "Between Hero section and Featured Games",
+        "label": "ADVERTISEMENT",
+        "data_testid": "ad-slot-home-leaderboard"
+      },
+      {
+        "id": "ad-game-stage-sidebar",
+        "size": "300x250 / 300x600 responsive skyscraper",
+        "location": "Right-hand sidebar on desktop game view, below game stage on mobile",
+        "label": "SPONSORED",
+        "data_testid": "ad-slot-game-sidebar"
+      },
+      {
+        "id": "ad-footer-leaderboard",
+        "size": "728x90 desktop / 320x100 mobile",
+        "location": "Directly above global footer",
+        "label": "ADVERTISEMENT",
+        "data_testid": "ad-slot-footer-leaderboard"
+      }
+    ],
+    "ad_rules": [
+      "No fake ads or deceptive clickable banners",
+      "Zero auto-redirects or intrusive sound scripts",
+      "Never obscure or overlap active game boards, canvas elements, or mobile control buttons",
+      "Containers collapse gracefully if no ad is supplied with clean fallback badge 'GamyyTime Free Play Sponsor Slot'"
+    ]
+  },
+  "seo_and_metadata_blueprint": {
+    "site_title": "GamyyTime | Unlimited Fun, One Click Away - Free Browser Games",
+    "meta_description": "Play free online HTML5 games on GamyyTime. Instant browser games including Snake, Tic-Tac-Toe, Memory Match, Whack-a-Mole, and Guess the Number. No downloads, mobile-friendly!",
+    "open_graph": {
+      "title": "GamyyTime – Unlimited Fun, One Click Away",
+      "type": "website",
+      "image": "https://images.unsplash.com/photo-1511512578047-dfb367046420?q=80&w=1200",
+      "url": "https://gamyytime.com"
+    },
+    "crawl_files": {
+      "sitemap_xml": "Provided in public/sitemap.xml with entries for /, /games, /categories, /game/snake, /game/tic-tac-toe, /game/memory-match, /game/guess-the-number, /game/whack-a-mole, /about, /contact, /privacy, /terms",
+      "robots_txt": "Provided in public/robots.txt permitting all crawlers with Sitemap link"
+    }
+  },
+  "image_urls": {
+    "hero_backdrop": {
+      "url": "https://images.unsplash.com/photo-1511512578047-dfb367046420?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1NzB8MHwxfHNlYXJjaHwxfHxyZXRybyUyMGFyY2FkZSUyMGdhbWUlMjBzY3JlZW4lMjBuZW9ufGVufDB8fHx8MTc5NzUwNDAwM3ww&ixlib=rb-4.1.0&q=85",
+      "description": "Atmospheric retro arcade gaming room with glowing neon cabinets",
+      "placement": "Hero background with gradient overlay (from-[#17152D]/95 via-[#17152D]/85 to-[#17152D])"
+    },
+    "controller_showcase": {
+      "url": "https://images.unsplash.com/photo-1632765743329-3b257fe779a6?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDQ2Mzl8MHwxfHNlYXJjaHwzfHxhcmNhZGUlMjBnYW1pbmclMjBuZW9uJTIwY29udHJvbGxlcnxlbnwwfHx8fDE3OTc1MDM5OTl8MA&ixlib=rb-4.1.0&q=85",
+      "description": "Neon glowing arcade joystick and controller",
+      "placement": "Featured game hero teaser and about page showcase"
+    },
+    "arcade_signage": {
+      "url": "https://images.unsplash.com/photo-1574661569551-8374cd0465e2?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDQ2Mzl8MHwxfHNlYXJjaHw0fHxhcmNhZGUlMjBnYW1pbmclMjBuZW9uJTIwY29udHJvbGxlcnxlbnwwfHx8fDE3OTc1MDM5OTl8MA&ixlib=rb-4.1.0&q=85",
+      "description": "Vibrant arcade neon signage",
+      "placement": "All-games catalog banner & community showcase"
+    },
+    "game_over_sign": {
+      "url": "https://images.pexels.com/photos/17108555/pexels-photo-17108555.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "description": "Neon 'Game Over' sign with atmospheric arcade glow",
+      "placement": "Game over modal accent & high score hall of fame backdrop"
+    },
+    "arcade_joysticks_hands": {
+      "url": "https://images.pexels.com/photos/9821830/pexels-photo-9821830.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "description": "Close-up of hands gripping joysticks in a neon arcade setting",
+      "placement": "About us & How It Works section visual"
+    }
+  },
+  "component_hierarchy": [
+    {
+      "path": "src/components/layout/Navbar.tsx",
+      "description": "Sticky crystal glass navigation with brand controller text-logo, navigation links, quick search, favorites counter badge, and theme toggle button."
+    },
+    {
+      "path": "src/components/layout/Footer.tsx",
+      "description": "Massive high-contrast footer with GamyyTime brand statement, quick links, category links, social icons, AdSense disclosure badge, and legal links."
+    },
+    {
+      "path": "src/components/games/GameCard.tsx",
+      "description": "Modern rounded game card with glowing border on hover, category pill, favorite toggle button, high score badge, and Play Now CTA."
+    },
+    {
+      "path": "src/components/games/GameStageHeader.tsx",
+      "description": "HUD bar above the game stage featuring back button, live score, best score, restart button, sound toggle, and favorite toggle."
+    },
+    {
+      "path": "src/components/games/TicTacToeGame.tsx",
+      "description": "Complete interactive Tic-Tac-Toe with Neon X/O markers, AI & 2-player modes, score counter, and win-line visual."
+    },
+    {
+      "path": "src/components/games/GuessNumberGame.tsx",
+      "description": "Cyber Guess the Number with range selector, hot/cold thermal feedback bar, remaining hearts, and deduction log."
+    },
+    {
+      "path": "src/components/games/MemoryMatchGame.tsx",
+      "description": "Synthwave Memory Match with 3D card flips, move tracker, timer, sound/haptics, and star rating system."
+    },
+    {
+      "path": "src/components/games/SnakeGame.tsx",
+      "description": "Hyper Snake 2D on HTML5 Canvas with smooth 60fps loop, speed orbs, keyboard listeners, and mobile virtual D-Pad."
+    },
+    {
+      "path": "src/components/games/WhackMoleGame.tsx",
+      "description": "Whack-A-Cyber-Mole with 3x3 conduit grid, golden mole bonus events, 30s countdown, and combo streak counter."
+    },
+    {
+      "path": "src/components/ads/AdSlot.tsx",
+      "description": "Safe AdSense-compliant banner wrapper with standard aspect ratios, discrete label, and clean fallback."
+    },
+    {
+      "path": "src/components/modals/GameOverModal.tsx",
+      "description": "Engaging end-of-game overlay showing score breakdown, new personal best confetti, local leaderboard entry prompt, and Quick Rematch."
+    },
+    {
+      "path": "src/components/favorites/FavoritesDrawer.tsx",
+      "description": "Slide-out drawer displaying all bookmarked games with instant play buttons and remove actions."
+    }
+  ],
+  "motion_and_interactions": {
+    "framework": "motion/react (already installed: 'motion': '12.42.2')",
+    "micro_interactions": {
+      "card_hover": "Hover scale 1.025 with subtle box-shadow glow [0_10px_30px_rgba(124,58,237,0.35)] and border-purple-400/50 transition",
+      "button_press": "whileTap={{ scale: 0.96 }} with crisp ring feedback",
+      "game_over_entrance": "Spring scale entrance with confetti particle celebration",
+      "page_transitions": "Smooth opacity and slight Y-translate (fade-in 0.25s ease-out)"
+    },
+    "reduced_motion": "All canvas games and animations respect prefers-reduced-motion media query"
+  },
+  "instructions_to_main_agent": [
+    "CRITICAL: Keep all 5 games (Tic-Tac-Toe, Guess the Number, Memory Match, Snake, Whack-a-Mole) fully playable, responsive, and equipped with restart, score tracking, instructions, and touch/keyboard controls.",
+    "Implement the brand identity precisely: Name 'GamyyTime', Tagline 'Unlimited Fun, One Click Away.', primary purple #7C3AED, cyan #06B6D4, yellow #FACC15, pink #F472B6, dark background #17152D.",
+    "Support both Dark and Light themes via next-themes or a lightweight localStorage-backed theme provider with toggle in the Navbar.",
+    "Implement game search, category filtering ('all', 'arcade', 'puzzle', 'classic', 'quick'), favorites bookmarking in localStorage, and high scores leaderboard.",
+    "Place dedicated AdSense-ready placeholder containers (AdSlot.tsx) strictly outside active gameplay zones with discrete 'ADVERTISEMENT' labels.",
+    "Build the 4 required informational pages: About Us (/about), Contact Us (/contact), Privacy Policy (/privacy), and Terms & Conditions (/terms).",
+    "Provide public/sitemap.xml and public/robots.txt for SEO crawlers and add comprehensive Open Graph metadata.",
+    "Ensure all interactive buttons, game cells, inputs, cards, and links have explicit 'data-testid' attributes (e.g. data-testid='nav-link-home', data-testid='game-card-snake', data-testid='snake-game-canvas').",
+    "Test on mobile viewport (touch controls, responsive d-pad, stacked layout) and desktop viewport (keyboard shortcuts, widescreen bento layout)."
+  ],
+  "UNIVERSAL GUIDELINES FOR MAIN AGENT": [
+    "You tend to converge toward generic, 'on distribution' outputs. In frontend design, this creates what users call the 'AI slop' aesthetic. Avoid this: make creative, distinctive frontends that surprise and delight.",
+    "Dark colors look good when used independently without gradients. DO NOT use dark colors as gradients.",
+    "Don't make generic centered layouts, simplistic gradients, and uniform styling.",
+    "Create depth through layered design elements with z-index hierarchy.",
+    "Use glass-morphism effects with backdrop filters (12-24px blur).",
+    "You MUST NOT apply universal transition (e.g., 'transition: all'). This results in breaking transforms. Always add transitions for specific interactive elements like button, input excluding transforms.",
+    "You MUST NOT center align the app container, i.e. do not add '.App { text-align: center; }' in the css file. This disrupts the human natural reading flow of text.",
+    "Always use modern button styles like pill-shaped, or sharp button with interaction animations & color relevant to the app style.",
+    "NEVER use AI assistant Emoji characters like 🤖🧠💭💡🔮🎯 etc for icons. Use Lucide icons from 'lucide-react'.",
+    "Every interaction needs micro-animations - hover states, transitions, parallax effects, and entrance animations. Static = dead.",
+    "Use 2-3x more spacing than feels comfortable. Cramped designs look cheap.",
+    "Subtle grain textures, noise overlays, custom cursors, selection states, and loading animations: separates good from extraordinary.",
+    "Prioritize using pre-existing components from src/components/ui when applicable.",
+    "All interactive and key informational elements MUST include a data-testid attribute to facilitate robust automated testing."
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "passed": 8,
+  "failed": 0,
+  "bugs": [],
+  "action_items": [],
+  "retest_needed": false,
+  "checks": [
+    {
+      "criterion": "Homepage, responsive navigation, searchable catalog, categories, and informational/legal routes work",
+      "name": "public-navigation-catalog",
+      "lane": "browser",
+      "status": "passed",
+      "evidence": "Public preview URL: homepage branding/tagline visible; mobile navigation opened; catalog search for snake returned 1 game; category empty state and Categories/About/Contact/Privacy/Terms routes loaded."
+    },
+    {
+      "criterion": "Favorites and recently played games persist locally",
+      "name": "favorites-recent-theme-persist",
+      "lane": "browser",
+      "status": "passed",
+      "evidence": "Favorited snake changed nav count to 1 and appeared in Favorites; opening/reloading game retained state; theme changed to light and persisted after reload."
+    },
+    {
+      "criterion": "Tic-Tac-Toe is playable and scoreable",
+      "name": "tic-tac-toe-round-score",
+      "lane": "browser",
+      "status": "passed",
+      "evidence": "Completed X winning sequence, observed ‘X wins this round!’ and X tally 1, then New round reset status."
+    },
+    {
+      "criterion": "Guess the Number supports hints, attempts, and reset",
+      "name": "guess-number-hints-reset",
+      "lane": "browser",
+      "status": "passed",
+      "evidence": "Submitted a whole-number guess, history updated, higher/lower-or-win feedback displayed, attempts decremented to 9, and Start over restored 10 guesses left and empty history."
+    },
+    {
+      "criterion": "Memory Match supports card play, matching, moves, timer, and restart",
+      "name": "memory-match-play-restart",
+      "lane": "browser",
+      "status": "passed",
+      "evidence": "12 grid cells present; two cards played and move counter updated; timer HUD visible; New deck reset moves and pairs to 0/6."
+    },
+    {
+      "criterion": "Snake supports desktop keyboard and mobile touch controls",
+      "name": "snake-controls-pause-restart",
+      "lane": "browser",
+      "status": "passed",
+      "evidence": "Started from Ready, used touch down control, paused/resumed, and Restart restored Ready with score 0."
+    },
+    {
+      "criterion": "Whack-a-Mole supports tapping and score/timer flow",
+      "name": "whack-mole-score-timer",
+      "lane": "browser",
+      "status": "passed",
+      "evidence": "30-second timer shown at ready; Start round entered Go go go and timer advanced; arena visible; Restart preserved active play state."
+    },
+    {
+      "criterion": "Local leaderboard, theme, ad slots, and privacy disclosures stay accurate",
+      "name": "local-leaderboard-theme-disclosures",
+      "lane": "browser",
+      "status": "passed",
+      "evidence": "Leaderboard and local-storage note visible; light theme persisted in DOM; Privacy local-storage heading, Contact non-sending note, and Terms route loaded."
+    }
+  ]
+}

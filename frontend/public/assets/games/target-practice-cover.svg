@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360">
+  <defs>
+    <linearGradient id="target-bg" x2="1" y2="1">
+      <stop stop-color="#321c3a"/>
+      <stop offset="1" stop-color="#172448"/>
+    </linearGradient>
+    <radialGradient id="target-glow">
+      <stop stop-color="#fb923c" stop-opacity=".5"/>
+      <stop offset="1" stop-color="#fb923c" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="640" height="360" rx="22" fill="url(#target-bg)"/>
+  <circle cx="320" cy="164" r="188" fill="url(#target-glow)"/>
+  <g fill="none" stroke="#fef3c7" stroke-opacity=".14">
+    <circle cx="320" cy="164" r="136"/><circle cx="320" cy="164" r="106"/>
+    <circle cx="320" cy="164" r="76"/><circle cx="320" cy="164" r="46"/>
+  </g>
+  <circle cx="320" cy="164" r="111" fill="#f472b6" stroke="#ffe4e6" stroke-width="5"/>
+  <circle cx="320" cy="164" r="79" fill="#fff1f2"/>
+  <circle cx="320" cy="164" r="48" fill="#fb7185"/>
+  <circle cx="320" cy="164" r="20" fill="#facc15" stroke="#fff7ae" stroke-width="5"/>
+  <g transform="rotate(35 390 120)">
+    <path d="m393 82 13 36-13 57-13-57Z" fill="#22d3ee" stroke="#d9fbff" stroke-width="3"/>
+    <path d="m380 118 13-36 13 36Z" fill="#f8fafc"/>
+  </g>
+  <path d="M419 92 390 121" stroke="#e0f2fe" stroke-width="3" stroke-dasharray="6 8" opacity=".8"/>
+  <g fill="#fde68a"><path d="m112 64 6 16 16 6-16 6-6 16-6-16-16-6 16-6z"/><path d="m520 202 5 13 13 5-13 5-5 13-5-13-13-5 13-5z"/></g>
+  <text x="320" y="326" fill="#fff7ed" font-family="Arial,sans-serif" font-size="21" font-weight="800" text-anchor="middle" letter-spacing="5">TARGET PRACTICE</text>
+</svg>

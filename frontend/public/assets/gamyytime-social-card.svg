@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#17152D"/>
+  <circle cx="980" cy="120" r="330" fill="#7C3AED" fill-opacity=".22"/>
+  <circle cx="1020" cy="540" r="260" fill="#06B6D4" fill-opacity=".16"/>
+  <g transform="translate(82 82)">
+    <rect width="108" height="108" rx="28" fill="#17152D" stroke="#7EE7F6" stroke-width="5"/>
+    <path d="M22 43h64v42H22z" fill="none" stroke="#7EE7F6" stroke-width="8" stroke-linejoin="round"/>
+    <path d="M38 55v18M29 64h18" stroke="#F472B6" stroke-width="8" stroke-linecap="round"/>
+    <circle cx="70" cy="55" r="6" fill="#FACC15"/>
+    <circle cx="82" cy="68" r="6" fill="#7C3AED"/>
+  </g>
+  <text x="220" y="150" fill="#FFFFFF" font-family="Arial, sans-serif" font-size="82" font-weight="800">GamyyTime.</text>
+  <text x="220" y="230" fill="#7EE7F6" font-family="Arial, sans-serif" font-size="38" font-weight="700">Unlimited Fun, One Click Away</text>
+  <rect x="220" y="300" width="760" height="180" rx="28" fill="#0E0C20" fill-opacity=".72" stroke="#FFFFFF" stroke-opacity=".12" stroke-width="3"/>
+  <g fill="#06B6D4" transform="translate(300 350)">
+    <rect width="58" height="58" rx="12"/>
+    <rect x="58" width="58" height="58" rx="12"/>
+    <rect x="116" width="58" height="58" rx="12"/>
+  </g>
+  <circle cx="720" cy="378" r="24" fill="#F472B6"/>
+  <text x="220" y="545" fill="#AFA9C4" font-family="Arial, sans-serif" font-size="28">11 FREE BROWSER GAMES</text>
+</svg>

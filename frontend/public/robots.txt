@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://play-gamyytime--45rie79h.preview.emergentagent.com/sitemap.xml

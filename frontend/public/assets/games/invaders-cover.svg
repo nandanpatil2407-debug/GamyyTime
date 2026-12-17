@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360">
+  <defs>
+    <linearGradient id="invaders-bg" x2="1" y2="1">
+      <stop stop-color="#101b33"/>
+      <stop offset="1" stop-color="#20204a"/>
+    </linearGradient>
+    <filter id="invader-glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="7" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect width="640" height="360" rx="22" fill="url(#invaders-bg)"/>
+  <g fill="#e2e8f0" opacity=".65"><circle cx="55" cy="58" r="2"/><circle cx="130" cy="109" r="2"/><circle cx="570" cy="68" r="2"/><circle cx="510" cy="160" r="1.5"/><circle cx="88" cy="226" r="1.5"/></g>
+  <g filter="url(#invader-glow)" fill="#a3e635">
+    <path d="M130 67h24v12h12v12h12v24h-12v12h-12v-12h-12v12h-24v-12h-12v12H94v-12H82V91h12V79h12V67h24v12h12z"/>
+    <path d="M292 67h24v12h12v12h12v24h-12v12h-12v-12h-12v12h-24v-12h-12v12h-12v-12h-12V91h12V79h12V67h24v12h12z"/>
+    <path d="M454 67h24v12h12v12h12v24h-12v12h-12v-12h-12v12h-24v-12h-12v12h-12v-12h-12V91h12V79h12V67h24v12h12z"/>
+  </g>
+  <g fill="#22d3ee">
+    <path d="M210 155h24v12h12v12h12v24h-12v12h-12v-12h-12v12h-24v-12h-12v12h-12v-12h-12v-24h12v-12h12v-12h24v12h12z"/>
+    <path d="M372 155h24v12h12v12h12v24h-12v12h-12v-12h-12v12h-24v-12h-12v12h-12v-12h-12v-24h12v-12h12v-12h24v12h12z"/>
+  </g>
+  <path d="M58 278h524" stroke="#38bdf8" stroke-opacity=".32" stroke-width="2" stroke-dasharray="8 8"/>
+  <path d="M320 217 356 278h-25v20h-22v-20h-25z" fill="#f8fafc" stroke="#67e8f9" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M320 219v-29" stroke="#fde047" stroke-width="5" stroke-linecap="round"/>
+  <text x="320" y="338" fill="#e0f2fe" font-family="Arial,sans-serif" font-size="22" font-weight="900" text-anchor="middle" letter-spacing="8">INVADERS</text>
+</svg>

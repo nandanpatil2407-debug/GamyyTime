@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360">
+  <defs>
+    <linearGradient id="space-bg" x2="1" y2="1">
+      <stop stop-color="#101c3b"/>
+      <stop offset="1" stop-color="#24144b"/>
+    </linearGradient>
+    <radialGradient id="space-glow">
+      <stop stop-color="#06b6d4" stop-opacity=".45"/>
+      <stop offset="1" stop-color="#06b6d4" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="ship" x2="0" y2="1">
+      <stop stop-color="#e0fbff"/>
+      <stop offset=".55" stop-color="#22d3ee"/>
+      <stop offset="1" stop-color="#4f46e5"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="360" rx="22" fill="url(#space-bg)"/>
+  <circle cx="320" cy="181" r="220" fill="url(#space-glow)"/>
+  <g fill="#dbeafe">
+    <circle cx="48" cy="48" r="2"/><circle cx="122" cy="125" r="1.5"/><circle cx="190" cy="52" r="2"/>
+    <circle cx="262" cy="97" r="1.5"/><circle cx="467" cy="55" r="2"/><circle cx="567" cy="123" r="1.5"/>
+    <circle cx="512" cy="278" r="2"/><circle cx="105" cy="285" r="2"/><circle cx="382" cy="45" r="1.5"/>
+  </g>
+  <g transform="translate(145 87)">
+    <path d="M56 0 83 21 91 51 56 41 21 51 29 21Z" fill="#f472b6" stroke="#ffd1ec" stroke-width="3"/>
+    <circle cx="56" cy="26" r="7" fill="#facc15"/>
+    <path d="M57 55v30" stroke="#fb7185" stroke-width="5" stroke-linecap="round"/>
+  </g>
+  <g transform="translate(416 72)">
+    <path d="M52 0 80 20 90 48 52 39 15 48 24 20Z" fill="#8b5cf6" stroke="#d8b4fe" stroke-width="3"/>
+    <circle cx="52" cy="24" r="7" fill="#22d3ee"/>
+    <path d="M52 53v25" stroke="#a78bfa" stroke-width="5" stroke-linecap="round"/>
+  </g>
+  <path d="m320 179 49 91-37-15-12 38-12-38-37 15Z" fill="url(#ship)" stroke="#d9fbff" stroke-width="4" stroke-linejoin="round"/>
+  <path d="m305 250-10 35m40-35 10 35" stroke="#fb923c" stroke-width="7" stroke-linecap="round"/>
+  <text x="320" y="333" fill="#e7e5ff" font-family="Arial,sans-serif" font-size="21" font-weight="800" text-anchor="middle" letter-spacing="5">SPACE SHOOTER</text>
+</svg>
