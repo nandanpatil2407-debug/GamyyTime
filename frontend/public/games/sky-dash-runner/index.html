@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sky Dash Runner — GamyyTime</title>
+<meta name="description" content="Dash through a neon skyline, switch lanes, dodge hazards, and collect coins and power-ups in Sky Dash Runner, a free 3D endless runner from GamyyTime.">
+<meta name="theme-color" content="#120a2e">
+<meta name="claude:search" content="Sky Dash Runner is a 3D endless runner for GamyyTime. Dash through a neon futuristic city on three lanes, jump, slide, dodge barriers, collect coins and power-ups. Playable with keyboard or swipe controls. Similar to an endless runner arcade game.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<style>
+:root{color-scheme:dark;--c:#27e6ff;--m:#ff3d9a;--g:#ffd23f}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;background:#120a2e;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#fff;user-select:none;-webkit-user-select:none}
+#c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+#hud{position:fixed;inset:0;pointer-events:none;padding:calc(env(safe-area-inset-top,0px) + 62px) 14px 12px;display:none}
+#hud.on{display:block}
+#sc{font-size:clamp(28px,7vw,44px);font-weight:900;letter-spacing:.02em;text-shadow:0 0 14px var(--c)}
+#ds{font-size:clamp(13px,3.4vw,17px);opacity:.9;text-shadow:0 0 8px #000}
+#pb{position:absolute;right:14px;top:calc(env(safe-area-inset-top,0px) + 12px);pointer-events:auto;width:46px;height:46px;border-radius:14px;border:2px solid var(--c);background:rgba(10,6,36,.6);color:#fff;font-size:16px;cursor:pointer}
+#pwr{position:absolute;left:0;right:0;bottom:calc(env(safe-area-inset-bottom,0px) + 14px);display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+#pwr b{padding:6px 12px;border-radius:99px;background:rgba(10,6,36,.7);border:1.5px solid var(--g);font-size:14px}
+.home-link{position:fixed;z-index:5;top:calc(env(safe-area-inset-top,0px) + 12px);left:14px;padding:10px 14px;border:1px solid rgba(39,230,255,.7);border-radius:999px;background:rgba(10,6,36,.82);color:#fff;font-size:14px;font-weight:700;text-decoration:none;backdrop-filter:blur(8px)}
+.home-link:focus-visible{outline:2px solid var(--g);outline-offset:3px}
+.ov{position:fixed;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:24px;background:radial-gradient(ellipse at center,rgba(20,8,60,.55),rgba(6,3,24,.88))}
+.ov.on{display:flex}
+h1{margin:0;font-size:clamp(38px,10vw,76px);line-height:.95;font-weight:900;letter-spacing:.04em;background:linear-gradient(90deg,var(--c),var(--m));-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 18px rgba(255,61,154,.5))}
+h1 small{display:block;font-size:.55em;letter-spacing:.3em}
+h2{margin:0;font-size:clamp(30px,8vw,52px);font-weight:900;color:var(--m)}
+.by{margin:0;letter-spacing:.35em;font-size:13px;opacity:.8}
+.help{max-width:430px;font-size:14px;line-height:1.6;opacity:.85;margin:0}
+.stats{font-size:clamp(16px,4.2vw,21px);line-height:1.7}
+.stats b{color:var(--g)}
+button.b{font:inherit;font-weight:800;font-size:18px;padding:14px 36px;border-radius:99px;border:0;cursor:pointer;color:#120a2e;background:linear-gradient(90deg,var(--c),#8affc1);box-shadow:0 0 24px rgba(39,230,255,.6)}
+button.b.alt{background:linear-gradient(90deg,var(--m),#ff9a5c);box-shadow:0 0 24px rgba(255,61,154,.5)}
+button.b:active{transform:scale(.96)}
+#nogl{position:fixed;inset:0;display:none;align-items:center;justify-content:center;padding:30px;text-align:center;background:#120a2e}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="hud"><div id="sc">0</div><div id="ds">0 m · 0 coins</div><button id="pb" aria-label="Pause">❚❚</button><div id="pwr"></div></div>
+<div class="ov on" id="menu"><h1>SKY DASH<small>RUNNER</small></h1><p class="by">GAMYYTIME</p>
+<button class="b" id="go">Start Run</button>
+<p class="help">← → or A D: change lane<br>↑ W Space: jump · ↓ S: slide · P: pause<br>On mobile, swipe in any direction.<br>Grab coins and power-ups: 🧲 magnet, 🛡 shield, ✦ double score.</p></div>
+<div class="ov" id="pause"><h2>Paused</h2><button class="b" id="resume">Resume</button><button class="b alt" id="rs1">Restart</button></div>
+<div class="ov" id="over"><h2>Game Over</h2><div class="stats" id="res"></div><button class="b alt" id="rs2">Play Again</button></div>
+<div id="nogl">Sky Dash Runner needs WebGL. Please try another browser or device.</div>
+<a class="home-link" href="/" aria-label="Back to GamyyTime games">← Back to Games</a>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(()=>{
+const $=id=>document.getElementById(id);
+const canvas=$('c');
+const mobile=matchMedia('(pointer:coarse)').matches||innerWidth<700;
+let renderer;
+try{renderer=new THREE.WebGLRenderer({canvas,antialias:!mobile,powerPreference:'high-performance'})}catch(e){$('nogl').style.display='flex';return}
+renderer.setPixelRatio(Math.min(devicePixelRatio||1,mobile?1.5:2));
+const scene=new THREE.Scene();
+const camera=new THREE.PerspectiveCamera(65,1,.1,260);
+let baseFov=65;
+function resize(){const w=innerWidth,h=innerHeight;renderer.setSize(w,h,false);camera.aspect=w/h;baseFov=w/h<.8?80:65;camera.fov=baseFov;camera.updateProjectionMatrix()}
+addEventListener('resize',resize);addEventListener('orientationchange',()=>setTimeout(resize,200));
+
+/* ---------- helpers ---------- */
+function ctex(draw,w,h){const c=document.createElement('canvas');c.width=w;c.height=h;draw(c.getContext('2d'),w,h);const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;return t}
+const lm=(c,e=0)=>new THREE.MeshLambertMaterial({color:c,emissive:e});
+const R=Math.random;
+
+/* ---------- sky, fog, lights ---------- */
+scene.background=ctex((g,w,h)=>{const gr=g.createLinearGradient(0,0,0,h);gr.addColorStop(0,'#0b0630');gr.addColorStop(.55,'#4a1a8a');gr.addColorStop(.85,'#ff4f9a');gr.addColorStop(1,'#ffb36b');g.fillStyle=gr;g.fillRect(0,0,w,h)},8,256);
+scene.background.wrapS=scene.background.wrapT=THREE.ClampToEdgeWrapping;
+scene.fog=new THREE.Fog(0x4a1a8a,45,185);
+scene.add(new THREE.HemisphereLight(0xa99cff,0x1a0b3a,1));
+const sun=new THREE.DirectionalLight(0xffd0f0,.85);sun.position.set(-6,14,8);scene.add(sun);
+const glow=new THREE.PointLight(0x27e6ff,1.2,14);scene.add(glow);
+const sunDisc=new THREE.Mesh(new THREE.CircleGeometry(38,40),new THREE.MeshBasicMaterial({color:0xff6fa8,fog:false}));
+sunDisc.position.set(0,34,-245);scene.add(sunDisc);
+
+/* ---------- ground ---------- */
+const LANES=[-2.2,0,2.2];
+const gtex=ctex((g,w,h)=>{g.fillStyle='#0d0824';g.fillRect(0,0,w,h);
+ g.fillStyle='#1a1050';g.fillRect(w*.5-3.3/14*w,0,6.6/14*w,h);
+ g.fillStyle='#27e6ff';[-1.1,1.1].forEach(o=>g.fillRect(w*(.5+o/14)-2,0,4,h*.55));
+ g.fillStyle='#ff3d9a';[-3.3,3.3].forEach(o=>g.fillRect(w*(.5+o/14)-4,0,8,h));
+ g.fillStyle='rgba(39,230,255,.35)';g.fillRect(0,0,w,3)},256,256);
+gtex.repeat.set(1,300/14);gtex.anisotropy=4;
+const ground=new THREE.Mesh(new THREE.PlaneGeometry(14,300),new THREE.MeshBasicMaterial({map:gtex}));
+ground.rotation.x=-Math.PI/2;ground.position.z=-130;scene.add(ground);
+const floor=new THREE.Mesh(new THREE.PlaneGeometry(240,300),new THREE.MeshBasicMaterial({color:0x07041a}));
+floor.rotation.x=-Math.PI/2;floor.position.set(0,-.06,-130);scene.add(floor);
+
+/* ---------- city ---------- */
+const winTex=ctex((g,w,h)=>{g.fillStyle='#000';g.fillRect(0,0,w,h);const cs=['#ffd36b','#6bf3ff','#ff7ad9','#b7ff6b'];
+ for(let y=4;y<h;y+=8)for(let x=4;x<w;x+=8)if(R()<.45){g.fillStyle=cs[R()*4|0];g.fillRect(x,y,4,5)}},64,64);
+winTex.magFilter=THREE.NearestFilter;
+const bMats=[0x2b2f8f,0x5a2a9a,0x1f5a9a,0x8a2a7a].map(c=>new THREE.MeshLambertMaterial({color:c,emissive:0xffffff,emissiveMap:winTex,emissiveIntensity:.95}));
+const B_STEP=15,B_N=22,B_LEN=B_STEP*B_N;
+const blds=[];
+for(const side of[-1,1])for(let i=0;i<B_N;i++){
+ const w=6+R()*7,h=10+R()*38,d=9+R()*4,geo=new THREE.BoxGeometry(w,h,d),uv=geo.attributes.uv;
+ for(let k=0;k<uv.count;k++)uv.setXY(k,uv.getX(k)*w/3.5,uv.getY(k)*h/3.5);
+ const m=new THREE.Mesh(geo,bMats[R()*4|0]);
+ m.position.set(side*(9+w/2+R()*9),h/2,-i*B_STEP);
+ const cap=new THREE.Mesh(new THREE.BoxGeometry(w+.2,.3,d+.2),new THREE.MeshBasicMaterial({color:R()<.5?0x27e6ff:0xff3d9a}));
+ cap.position.y=h/2;m.add(cap);scene.add(m);blds.push(m)}
+const arches=[];
+for(let i=0;i<5;i++){const a=new THREE.Mesh(new THREE.TorusGeometry(5.6,.12,8,40),new THREE.MeshBasicMaterial({color:i%2?0x27e6ff:0xff3d9a}));
+ a.position.set(0,0,-i*60-20);scene.add(a);arches.push(a)}
+const SN=240,sp=new Float32Array(SN*3);
+for(let i=0;i<SN;i++){sp[i*3]=(R()-.5)*140;sp[i*3+1]=22+R()*50;sp[i*3+2]=-R()*220}
+const sg=new THREE.BufferGeometry();sg.setAttribute('position',new THREE.BufferAttribute(sp,3));
+const stars=new THREE.Points(sg,new THREE.PointsMaterial({size:.6,color:0xffffff,fog:false}));stars.frustumCulled=false;scene.add(stars);
+
+/* ---------- particles ---------- */
+const N=280,pp=new Float32Array(N*3).fill(-999),pc=new Float32Array(N*3),pv=new Float32Array(N*3),pl=new Float32Array(N);
+const pg=new THREE.BufferGeometry();pg.setAttribute('position',new THREE.BufferAttribute(pp,3));pg.setAttribute('color',new THREE.BufferAttribute(pc,3));
+const pts=new THREE.Points(pg,new THREE.PointsMaterial({size:.3,vertexColors:true,transparent:true,blending:THREE.AdditiveBlending,depthWrite:false}));
+pts.frustumCulled=false;scene.add(pts);
+let pi=0;const tc=new THREE.Color();
+function emit(x,y,z,c,n,s){tc.set(c);for(let k=0;k<n;k++){const i=pi++%N;pp[i*3]=x;pp[i*3+1]=y;pp[i*3+2]=z;
+ pv[i*3]=(R()-.5)*s;pv[i*3+1]=R()*s;pv[i*3+2]=(R()-.5)*s;pc[i*3]=tc.r;pc[i*3+1]=tc.g;pc[i*3+2]=tc.b;pl[i]=.5+R()*.5}}
+function updParticles(dt,dz){for(let i=0;i<N;i++){if(pl[i]<=0)continue;pl[i]-=dt;
+ if(pl[i]<=0){pp[i*3+1]=-999;continue}
+ pp[i*3]+=pv[i*3]*dt;pp[i*3+1]+=pv[i*3+1]*dt;pp[i*3+2]+=pv[i*3+2]*dt+dz;pv[i*3+1]-=7*dt;
+ const f=1-dt*2;pc[i*3]*=f;pc[i*3+1]*=f;pc[i*3+2]*=f}
+ pg.attributes.position.needsUpdate=true;pg.attributes.color.needsUpdate=true}
+
+/* ---------- player (original “Volt” courier) ---------- */
+const player=new THREE.Group();scene.add(player);
+const body=new THREE.Group();player.add(body);
+const suit=lm(0x3b2bff,0x120a66),trim=lm(0x27e6ff,0x27e6ff),skin=lm(0xffc79a,0x331a0a),pack=lm(0xff8a1f,0xff5a00);
+function box(w,h,d,mat,x,y,z,p=body){const b=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat);b.position.set(x,y,z);p.add(b);return b}
+box(.7,.85,.42,suit,0,1.15,0);box(.72,.12,.44,trim,0,1,0);
+box(.5,.5,.5,skin,0,1.8,0);box(.52,.2,.3,trim,0,1.84,-.2);box(.56,.2,.56,suit,0,2.1,0);box(.12,.35,.12,trim,0,2.35,.1);
+box(.4,.55,.2,pack,0,1.2,.32);
+const flame=new THREE.Mesh(new THREE.ConeGeometry(.12,.5,8),new THREE.MeshBasicMaterial({color:0xffd23f}));
+flame.rotation.x=Math.PI/2;flame.position.set(0,1.1,.7);body.add(flame);
+function limb(x,y,len,wid,mat){const p=new THREE.Group();p.position.set(x,y,0);body.add(p);box(wid,len,wid+.04,mat,0,-len/2,0,p);return p}
+const legL=limb(-.2,.78,.78,.28,suit),legR=limb(.2,.78,.78,.28,suit),armL=limb(-.48,1.5,.68,.2,suit),armR=limb(.48,1.5,.68,.2,suit);
+box(.3,.14,.4,trim,0,-.78,-.05,legL);box(.3,.14,.4,trim,0,-.78,-.05,legR);
+const shield=new THREE.Mesh(new THREE.SphereGeometry(1.5,20,14),new THREE.MeshBasicMaterial({color:0x3bffb0,transparent:true,opacity:.28,depthWrite:false}));
+shield.position.y=1.1;shield.visible=false;player.add(shield);
+
+/* ---------- state ---------- */
+let state='menu',speed=16,dist=0,score=0,coins=0,time=0,spawnT=0,best=0,shake=0,over=false;
+try{best=+localStorage.getItem('skydash-best')||0}catch(e){}
+const P={lane:1,x:0,y:0,vy:0,slide:0,t:0,inv:0,buf:0};
+const pw={magnet:0,shield:0,mult:0};
+let obs=[],items=[];
+
+/* ---------- objects ---------- */
+const mLow=lm(0xff2d75,0x66102f),mHigh=lm(0xffa21f,0x663300),mBlock=lm(0x7a4dff,0x2a1480),mEdge=new THREE.MeshBasicMaterial({color:0x7ffbff});
+const DEPTH={low:.7,high:.5,block:1.7};
+function addObs(type,lanes){
+ const g=new THREE.Group(),wide=lanes.length>1,w=wide?6.6:1.9;
+ if(type==='low'){box(w,.9,.7,mLow,0,.45,0,g);box(w+.02,.1,.72,mEdge,0,.85,0,g)}
+ else if(type==='high'){box(.3,2.2,.3,mHigh,-(w/2-.15),1.1,0,g);box(.3,2.2,.3,mHigh,w/2-.15,1.1,0,g);box(w,.5,.5,mHigh,0,1.6,0,g);box(w,.08,.52,mEdge,0,1.33,0,g)}
+ else{box(1.9,2.8,1.7,mBlock,0,1.4,0,g);box(1.95,.1,1.75,mEdge,0,2.8,0,g)}
+ g.position.set(wide?0:LANES[lanes[0]],0,-165);scene.add(g);obs.push({g,type,lanes,d:DEPTH[type],dead:false})}
+const gCoin=new THREE.CylinderGeometry(.38,.38,.1,16).rotateX(Math.PI/2),mCoin=lm(0xffd23f,0xaa7a00);
+const gPw=new THREE.OctahedronGeometry(.55);
+const PWS={magnet:0xff3b6b,shield:0x3bffb0,mult:0xb36bff};
+function addCoin(l,y,z){const m=new THREE.Mesh(gCoin,mCoin);m.position.set(LANES[l],y,z);scene.add(m);items.push({m,kind:'coin'})}
+function addPw(l,z){const k=['magnet','shield','mult'][R()*3|0];const m=new THREE.Mesh(gPw,lm(PWS[k],PWS[k]));m.scale.set(1,1.3,1);m.position.set(LANES[l],1.2,z);scene.add(m);items.push({m,kind:k})}
+function coinLine(l,z,y=1){for(let i=0;i<5;i++)addCoin(l,y,z-i*2.2)}
+function arc(l,z){for(let i=0;i<5;i++)addCoin(l,1+Math.sin(i/4*Math.PI)*1.6,z-i*1.6-1.5)}
+function spawn(){
+ const z=-165,r=R(),free=R()*3|0,T=['low','high','block'],oth=[0,1,2].filter(l=>l!==free);
+ if(r<.3){const l=R()*3|0;addObs(T[R()*3|0],[l]);coinLine((l+1+(R()*2|0))%3,z)}
+ else if(r<.58){oth.forEach(l=>addObs(T[R()*3|0],[l]));coinLine(free,z)}
+ else if(r<.74){addObs('high',[0,1,2]);coinLine(R()*3|0,z,.9)}
+ else if(r<.9){addObs('low',[0,1,2]);arc(R()*3|0,z)}
+ else{oth.forEach(l=>addObs('block',[l]));addPw(free,z)}
+ if(r<.9&&R()<.12)addPw(R()*3|0,z-14)}
+function clearWorld(){for(const o of obs)scene.remove(o.g);for(const i of items)scene.remove(i.m);obs=[];items=[]}
+
+/* ---------- audio (tiny synth) ---------- */
+let ac;function beep(f,d=.08,t='square',v=.05){try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain();o.type=t;o.frequency.value=f;g.gain.value=v;g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+d);o.connect(g);g.connect(ac.destination);o.start();o.stop(ac.currentTime+d)}catch(e){}}
+
+/* ---------- actions ---------- */
+function jump(){if(P.y<=.001){P.vy=11.5;P.slide=0;beep(520,.12,'triangle')}else P.buf=.15}
+function slide(){if(P.y>.01)P.vy=-24;else if(P.slide<=0){P.slide=.7;beep(200,.12,'sawtooth',.03)}}
+function act(a){if(state!=='play')return;
+ if(a==='left'&&P.lane>0){P.lane--;beep(330,.05)}
+ else if(a==='right'&&P.lane<2){P.lane++;beep(330,.05)}
+ else if(a==='jump')jump();else if(a==='slide')slide()}
+function ui(id,on){$(id).classList.toggle('on',on)}
+function start(){clearWorld();Object.assign(P,{lane:1,x:0,y:0,vy:0,slide:0,inv:0,buf:0});pw.magnet=pw.shield=pw.mult=0;
+ speed=16;dist=score=coins=time=0;spawnT=20;over=false;shake=0;state='play';
+ ['menu','pause','over'].forEach(i=>ui(i,false));$('hud').classList.add('on');beep(660,.15,'triangle')}
+function pause(){if(state!=='play')return;state='pause';ui('pause',true)}
+function resume(){if(state!=='pause')return;state='play';ui('pause',false)}
+function die(){state='over';over=true;shake=.7;emit(P.x,1,0,0xff3d6a,60,9);beep(110,.5,'sawtooth',.08);
+ const s=Math.floor(score);if(s>best){best=s;try{localStorage.setItem('skydash-best',best)}catch(e){}}
+ $('res').innerHTML='Score <b>'+s+'</b><br>Distance <b>'+Math.floor(dist)+' m</b> · Coins <b>'+coins+'</b><br>Best <b>'+best+'</b>';
+ setTimeout(()=>{if(state==='over'){ui('over',true);$('hud').classList.remove('on')}},550)}
+
+/* ---------- input ---------- */
+const KEYS={ArrowLeft:'left',KeyA:'left',ArrowRight:'right',KeyD:'right',ArrowUp:'jump',KeyW:'jump',Space:'jump',ArrowDown:'slide',KeyS:'slide'};
+addEventListener('keydown',e=>{const k=e.code;
+ if(KEYS[k]){e.preventDefault();if(!e.repeat||KEYS[k]==='left'||KEYS[k]==='right'){if(state==='menu'&&(KEYS[k]==='jump'))start();else act(KEYS[k])}return}
+ if(k==='KeyP'||k==='Escape'){state==='play'?pause():resume()}
+ else if(k==='KeyR'&&(state==='play'||state==='pause'||state==='over'))start();
+ else if(k==='Enter'){if(state==='menu'||state==='over')start();else if(state==='pause')resume()}});
+let sx=0,sy=0,fired=false,touching=false;
+canvas.addEventListener('touchstart',e=>{const t=e.changedTouches[0];sx=t.clientX;sy=t.clientY;fired=false;touching=true;e.preventDefault()},{passive:false});
+canvas.addEventListener('touchmove',e=>{if(!touching||fired)return;const t=e.changedTouches[0],dx=t.clientX-sx,dy=t.clientY-sy;
+ if(Math.max(Math.abs(dx),Math.abs(dy))<26)return;fired=true;
+ if(Math.abs(dx)>Math.abs(dy))act(dx>0?'right':'left');else act(dy<0?'jump':'slide');e.preventDefault()},{passive:false});
+canvas.addEventListener('touchend',e=>{if(touching&&!fired)act('jump');touching=false;e.preventDefault()},{passive:false});
+$('go').onclick=start;$('rs1').onclick=start;$('rs2').onclick=start;$('resume').onclick=resume;$('pb').onclick=pause;
+document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
+
+/* ---------- loop ---------- */
+function scenery(dz,dt){
+ gtex.offset.y+=dz/14;
+ for(const b of blds){b.position.z+=dz;if(b.position.z>25)b.position.z-=B_LEN}
+ for(const a of arches){a.position.z+=dz;if(a.position.z>12)a.position.z-=300}
+ const a=sg.attributes.position.array;for(let i=0;i<SN;i++){a[i*3+2]+=dz*.25;if(a[i*3+2]>10)a[i*3+2]=-220}
+ sg.attributes.position.needsUpdate=true}
+function animPlayer(dt){
+ P.t+=dt*(8+speed*.35);const s=Math.sin(P.t);let tx=-.12;
+ if(over){tx=-1.4;legL.rotation.x=legR.rotation.x=.3;armL.rotation.x=armR.rotation.x=-1}
+ else if(P.y>.05){legL.rotation.x=-.9;legR.rotation.x=.5;armL.rotation.x=armR.rotation.x=-2.6;tx=-.2}
+ else if(P.slide>0){legL.rotation.x=legR.rotation.x=-.2;armL.rotation.x=armR.rotation.x=-1.2;tx=1.15}
+ else{legL.rotation.x=s*.95;legR.rotation.x=-s*.95;armL.rotation.x=-s*.95;armR.rotation.x=s*.95}
+ body.rotation.x+=(tx-body.rotation.x)*Math.min(1,dt*14);
+ body.position.y=P.slide>0?.3:(P.y>.05?0:Math.abs(s)*.09);
+ flame.scale.set(1,.7+R()*.8,1);
+ player.position.set(P.x,P.y,0);player.rotation.z=(P.x-LANES[P.lane])*.12;
+ shield.visible=pw.shield>0&&(pw.shield>2||Math.floor(time*8)%2===0);glow.position.set(P.x,2.2,1.5)}
+function update(dt){
+ time+=dt;speed=Math.min(44,16+time*.45);
+ const dz=speed*dt;dist+=dz;score+=dz*(pw.mult>0?2:1);
+ P.x+=(LANES[P.lane]-P.x)*Math.min(1,dt*14);
+ if(P.y>0||P.vy>0){P.vy-=34*dt;P.y+=P.vy*dt;if(P.y<=0){P.y=0;P.vy=0;emit(P.x,.1,0,0x27e6ff,8,3);if(P.buf>0){P.buf=0;jump()}}}
+ P.buf=Math.max(0,P.buf-dt);P.slide=Math.max(0,P.slide-dt);P.inv=Math.max(0,P.inv-dt);
+ for(const k in pw)pw[k]=Math.max(0,pw[k]-dt);
+ spawnT-=dz;if(spawnT<=0){spawn();spawnT=24+speed*.6+R()*10}
+ for(const o of obs){o.g.position.z+=dz;const z=o.g.position.z;
+  if(z>8){o.dead=true;scene.remove(o.g);continue}
+  if(z<-(o.d/2+.4)||z>o.d/2+.4||o.dead)continue;
+  if(!o.lanes.some(l=>Math.abs(LANES[l]-P.x)<1.05))continue;
+  const hit=o.type==='low'?P.y<.85:o.type==='high'?(P.slide<=0&&P.y<1.85):P.y<2.7;
+  if(hit&&P.inv<=0){if(pw.shield>0){pw.shield=0;P.inv=.8;shake=.3;emit(P.x,1.2,0,0x3bffb0,40,8);o.dead=true;scene.remove(o.g);beep(160,.2,'sawtooth')}else{die();return}}}
+ obs=obs.filter(o=>!o.dead);
+ for(const it of items){const m=it.m;m.position.z+=dz;m.rotation.y+=dt*(it.kind==='coin'?4:2.5);
+  if(m.position.z>8){it.dead=true;scene.remove(m);continue}
+  if(pw.magnet>0&&it.kind==='coin'&&m.position.z>-16&&m.position.z<3){const f=Math.min(1,dt*10);m.position.x+=(P.x-m.position.x)*f;m.position.y+=(P.y+1-m.position.y)*f}
+  if(Math.abs(m.position.z)<1&&Math.abs(m.position.x-P.x)<1&&Math.abs(m.position.y-(P.y+.95))<1.3){
+   it.dead=true;scene.remove(m);
+   if(it.kind==='coin'){coins++;score+=10*(pw.mult>0?2:1);emit(m.position.x,m.position.y,0,0xffd23f,10,5);beep(880+Math.min(coins,20)*12,.06,'triangle')}
+   else{pw[it.kind]=it.kind==='shield'?12:9;emit(m.position.x,m.position.y,0,PWS[it.kind],30,7);beep(990,.2,'triangle')}}}
+ items=items.filter(i=>!i.dead);
+ if(R()<dt*60*.6)emit(P.x+(R()-.5)*.3,.2+(P.y>0?P.y:0),.6,0x27e6ff,1,1.5);
+ scenery(dz,dt);updParticles(dt,dz);hud()}
+let hs='';
+function hud(){
+ $('sc').textContent=Math.floor(score);$('ds').textContent=Math.floor(dist)+' m · '+coins+' coins';
+ let p='';if(pw.magnet>0)p+='<b>🧲 '+Math.ceil(pw.magnet)+'s</b>';if(pw.shield>0)p+='<b>🛡 '+Math.ceil(pw.shield)+'s</b>';if(pw.mult>0)p+='<b>✦ x2 '+Math.ceil(pw.mult)+'s</b>';
+ if(p!==hs){hs=p;$('pwr').innerHTML=p}}
+function cam(dt){
+ const k=Math.min(1,dt*6),tx=P.x*.55,ty=4.3+P.y*.25;
+ camera.position.x+=(tx-camera.position.x)*k;camera.position.y+=(ty-camera.position.y)*k;camera.position.z+=(8-camera.position.z)*k;
+ if(shake>0){shake=Math.max(0,shake-dt*1.6);camera.position.x+=(R()-.5)*shake;camera.position.y+=(R()-.5)*shake}
+ camera.lookAt(P.x*.35,1.8+P.y*.3,-9);
+ const f=baseFov+(speed-16)*.25;if(Math.abs(camera.fov-f)>.05){camera.fov=f;camera.updateProjectionMatrix()}}
+let last=performance.now();
+function frame(now){
+ requestAnimationFrame(frame);
+ const dt=Math.min(.05,(now-last)/1000);last=now;
+ if(state==='play')update(dt);
+ else if(state==='menu'){const dz=9*dt;scenery(dz,dt);updParticles(dt,dz);speed=16}
+ else if(state==='over'){updParticles(dt,0);P.y=0}
+ if(state!=='pause')animPlayer(dt);
+ cam(dt);renderer.render(scene,camera)}
+resize();camera.position.set(0,4.3,8);requestAnimationFrame(frame);
+window.__sky={get obs(){return obs},get items(){return items},get s(){return{state,dist,score,coins,speed,x:P.x,y:P.y,obs:obs.length,items:items.length,sl:P.slide,lane:P.lane,shield:pw.shield}},start,pause,resume,act,update,die,addObs,P,pw};
+})();
+</script>
+</body>
+</html>

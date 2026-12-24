@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" role="img" aria-labelledby="title desc">
+  <title id="title">Sky Dash Runner</title>
+  <desc id="desc">A courier races along a glowing three-lane track between neon city towers.</desc>
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#0b0630"/>
+      <stop offset=".58" stop-color="#4a1a8a"/>
+      <stop offset="1" stop-color="#ff4f9a"/>
+    </linearGradient>
+    <linearGradient id="road" x2="0" y2="1">
+      <stop stop-color="#171047"/>
+      <stop offset="1" stop-color="#08051d"/>
+    </linearGradient>
+    <linearGradient id="title" x2="1">
+      <stop stop-color="#27e6ff"/>
+      <stop offset="1" stop-color="#ff3d9a"/>
+    </linearGradient>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="8" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect width="1200" height="675" fill="url(#sky)"/>
+  <circle cx="850" cy="210" r="118" fill="#ff6fa8" opacity=".8"/>
+  <g fill="#171052">
+    <path d="M0 180h115v270H0zm130 84h110v186H130zm870-92h120v276h-120zm135 105h65v171h-65z"/>
+    <path d="M25 154h64v-44H25zm900-93h56v47h-56zM275 301h92v149h-92zm550-48h92v197h-92z"/>
+  </g>
+  <g fill="#72efff" opacity=".76">
+    <path d="M24 205h14v22H24zm39 0h14v22H63zm-39 48h14v22H24zm39 0h14v22H63zm-39 48h14v22H24zm39 0h14v22H63z"/>
+    <path d="M1023 213h14v22h-14zm40 0h14v22h-14zm-40 48h14v22h-14zm40 0h14v22h-14zm-40 48h14v22h-14zm40 0h14v22h-14z"/>
+  </g>
+  <path d="M0 449h1200v226H0z" fill="#0b0726"/>
+  <path d="M385 449h430l240 226H145z" fill="url(#road)"/>
+  <path d="M385 449 145 675M815 449l240 226" fill="none" stroke="#ff3d9a" stroke-width="8" filter="url(#glow)"/>
+  <path d="M596 470v32m0 32v39m0 43v49" stroke="#27e6ff" stroke-width="8" stroke-linecap="round"/>
+  <path d="M466 490v23m-17 34v31m-27 44v38m300-170v23m17 34v31m27 44v38" stroke="#27e6ff" stroke-width="5" opacity=".8"/>
+  <g transform="translate(600 455)" filter="url(#glow)">
+    <ellipse cy="111" rx="39" ry="12" fill="#27e6ff" opacity=".65"/>
+    <path d="M-23 10h46l-4 66 16 24-35-9-35 9 16-24z" fill="#372bff" stroke="#27e6ff" stroke-width="5"/>
+    <rect x="-20" y="2" width="40" height="20" rx="8" fill="#ffbf9b"/>
+    <path d="M-26 82h52M-15 101l-5 24m35-24 5 24" stroke="#ff3d9a" stroke-width="9" stroke-linecap="round"/>
+  </g>
+  <g fill="#ffd23f" stroke="#fff0a0" stroke-width="3">
+    <circle cx="493" cy="566" r="17"/><circle cx="550" cy="590" r="18"/><circle cx="715" cy="557" r="16"/>
+  </g>
+  <text x="54" y="91" fill="url(#title)" font-family="system-ui, sans-serif" font-size="57" font-weight="900" letter-spacing="3">SKY DASH</text>
+  <text x="59" y="130" fill="#fff" font-family="system-ui, sans-serif" font-size="22" font-weight="700" letter-spacing="10">RUNNER</text>
+  <text x="57" y="162" fill="#d8d1ff" font-family="system-ui, sans-serif" font-size="15" font-weight="700" letter-spacing="4">NEON ENDLESS RUNNER</text>
+</svg>
