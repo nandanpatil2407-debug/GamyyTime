@@ -87,20 +87,7 @@ export default function Home({ favorites, onToggleFavorite }: HomeProps) {
 
       <section className="home-section recent-section wrap" aria-labelledby="recent-heading" data-testid="recently-added-section">
         <div className="section-heading-row"><div><span className="eyebrow section-eyebrow">FRESH FROM THE ARCADE</span><h2 id="recent-heading" data-testid="recently-added-heading">Recently <span>added</span></h2></div><span className="section-side-note"><Clock3 size={15} /> Always free to play</span></div>
-        <div className="game-card-grid compact-grid">
-          <article className="game-card game-card-cyan game-card-compact game-card-has-cover" data-testid="game-card-sky-dash-runner">
-            <div className="game-card-art" style={{ backgroundImage: "linear-gradient(135deg, rgb(15 20 42 / 74%), rgb(30 24 55 / 58%)), url('/assets/game-card-pattern.svg')" }}>
-              <span className="game-card-index">ARCADE</span>
-              <img className="game-cover-image" src="/assets/games/sky-dash-runner-cover.svg" alt="" aria-hidden="true" loading="lazy" decoding="async" width="1200" height="675" />
-            </div>
-            <div className="game-card-copy">
-              <div className="game-card-title-line"><h3 data-testid="game-card-title-sky-dash-runner">Sky Dash Runner</h3></div>
-              <p data-testid="game-card-description-sky-dash-runner">Dash through a neon skyline, dodge hazards, and collect coins and power-ups in this 3D endless runner.</p>
-              <a href="/games/sky-dash-runner/index.html" className="game-card-play" data-testid="game-card-play-sky-dash-runner"><span>Play now</span><span aria-hidden="true">↗</span></a>
-            </div>
-          </article>
-          {latest.map((game) => <GameCard key={game.id} game={game} favorite={favorites.includes(game.id)} onToggleFavorite={onToggleFavorite} compact />)}
-        </div>
+        <div className="game-card-grid compact-grid">{latest.map((game) => <GameCard key={game.id} game={game} favorite={favorites.includes(game.id)} onToggleFavorite={onToggleFavorite} compact />)}</div>
       </section>
 
       {recent.length > 0 && <section className="home-section wrap played-section" aria-labelledby="played-heading" data-testid="recently-played-section"><div className="section-heading-row"><div><span className="eyebrow section-eyebrow">PICK UP WHERE YOU LEFT OFF</span><h2 id="played-heading" data-testid="recently-played-heading">Recently <span>played</span></h2></div></div><div className="game-card-grid compact-grid">{recent.map((game) => <GameCard key={game.id} game={game} favorite={favorites.includes(game.id)} onToggleFavorite={onToggleFavorite} compact />)}</div></section>}
