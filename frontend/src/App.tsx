@@ -12,6 +12,14 @@ import Leaderboard from "@/pages/Leaderboard";
 import InfoPage from "@/pages/InfoPage";
 import NotFound from "@/pages/NotFound";
 
+function SkyDashRunnerRedirect() {
+  useEffect(() => {
+    window.location.replace("/games/sky-dash-runner/index.html");
+  }, []);
+
+  return <div className="page-content wrap">Opening Sky Dash Runner…</div>;
+}
+
 export default function App() {
   const [theme, setTheme] = useState<"dark" | "light">(getTheme);
   const [favorites, setFavorites] = useState<GameId[]>(getFavorites);
@@ -32,6 +40,7 @@ export default function App() {
           <Route path="/" element={<Home favorites={favorites} onToggleFavorite={handleFavoriteToggle} />} />
           <Route path="/games" element={<Games favorites={favorites} onToggleFavorite={handleFavoriteToggle} />} />
           <Route path="/categories" element={<Categories />} />
+          <Route path="/game/sky-dash-runner" element={<SkyDashRunnerRedirect />} />
           <Route path="/game/:slug" element={<GamePage favorites={favorites} onToggleFavorite={handleFavoriteToggle} />} />
           <Route path="/leaderboard" element={<Leaderboard />} />
           <Route path="/about" element={<InfoPage page="about" />} />

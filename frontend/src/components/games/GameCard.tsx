@@ -10,6 +10,7 @@ const gameIcons: Record<GameId, LucideIcon> = {
   "guess-the-number": Lightbulb,
   "whack-a-mole": Target,
   "sky-gunner": Rocket,
+  "sky-dash-runner": Rocket,
   "space-shooter": Rocket,
   "target-practice": Crosshair,
   "balloon-pop": PartyPopper,
@@ -24,6 +25,7 @@ const gameCovers: Partial<Record<GameId, string>> = {
   "tic-tac-toe": "/assets/games/tic-tac-toe-thumbnail.png",
   snake: "/assets/games/snake-thumbnail.png",
   "sky-gunner": "/games/sky-gunner/assets/sky-gunner-game-thumbnail.png",
+  "sky-dash-runner": "/assets/games/sky-dash-runner-cover.svg",
   "space-shooter": "/assets/games/space-shooter-cover.svg",
   "target-practice": "/assets/games/target-practice-cover.svg",
   "balloon-pop": "/assets/games/balloon-pop-cover.svg",
@@ -64,7 +66,7 @@ export function GameCard({ game, favorite, onToggleFavorite, compact = false }: 
           {!compact && <span className="game-difficulty" data-testid={`game-card-difficulty-${game.id}`}>{game.difficulty}</span>}
         </div>
         <p data-testid={`game-card-description-${game.id}`}>{game.description}</p>
-        <Link to={`/game/${game.id}`} className="game-card-play" data-testid={`game-card-play-${game.id}`}>
+        <Link to={game.launchUrl ?? `/game/${game.id}`} reloadDocument={Boolean(game.launchUrl)} className="game-card-play" data-testid={`game-card-play-${game.id}`}>
           <span>Play now</span><span aria-hidden="true">↗</span>
         </Link>
       </div>

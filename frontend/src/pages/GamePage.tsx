@@ -99,6 +99,18 @@ const instructions: Record<GameId, GameInstructions> = {
     scoring: "Enemy points vary by type: 10, 15, or 30; bosses award 300. Quick successive kills build a combo multiplier.",
     ending: "The run ends when all lives are lost. Bosses arrive during the run, but defeating one does not end the game.",
   },
+  "sky-dash-runner": {
+    introduction: "Switch lanes, leap over barriers, and slide under hazards as you race through a neon city.",
+    about: "Sky Dash Runner is a 3D endless runner with three lanes, coins, and temporary magnet, shield, and double-score power-ups. The pace increases as you travel farther.",
+    steps: ["Start a run from the game screen.", "Change lanes to avoid obstacles.", "Jump over low barriers and slide beneath overhead hazards.", "Collect coins and power-ups, then try to beat your best distance."],
+    keyboard: "Use Left / Right or A / D to change lanes; Up, W, or Space to jump; Down or S to slide. Press P or Escape to pause, R to restart, and Enter to start or resume.",
+    mouse: "There are no mouse-specific gameplay controls.",
+    touch: "Swipe left or right to change lanes, swipe up to jump, swipe down to slide, or tap the playfield to jump.",
+    objective: "Avoid obstacles and travel as far as you can while collecting coins.",
+    tips: ["Look ahead and move to a clear lane before reaching an obstacle.", "Use jumps for low barriers and slides for overhead hazards."],
+    scoring: "Distance adds score continuously; each coin is worth 10 points. The double-score power-up doubles both while active.",
+    ending: "A collision ends the run unless a shield absorbs it. There is no separate win condition.",
+  },
   "space-shooter": {
     introduction: "Dodge descending enemy ships and let your fighter’s automatic fire do the work.",
     about: "Enemies descend from the top of the playfield. Your ship fires automatically; you control its horizontal position.",

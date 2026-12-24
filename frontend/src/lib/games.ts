@@ -5,6 +5,7 @@ export type GameId =
   | "guess-the-number"
   | "whack-a-mole"
   | "sky-gunner"
+  | "sky-dash-runner"
   | "space-shooter"
   | "target-practice"
   | "balloon-pop"
@@ -21,6 +22,7 @@ export interface Game {
   categoryLabel: string;
   difficulty: "Easy" | "Medium" | "Hard";
   accent: "cyan" | "purple" | "lime" | "orange" | "pink";
+  launchUrl?: string;
 }
 
 export interface Category {
@@ -48,6 +50,7 @@ export const games: Game[] = [
   { id: "guess-the-number", title: "Guess the Number", description: "Solve the secret number in ten guesses.", category: "puzzle", categoryLabel: "PUZZLE", difficulty: "Medium", accent: "orange" },
   { id: "whack-a-mole", title: "Whack-a-Mole", description: "Strike every mole before the clock runs out.", category: "arcade", categoryLabel: "ARCADE", difficulty: "Medium", accent: "pink" },
   { id: "sky-gunner", title: "Sky Gunner", description: "Pilot through waves and take down the boss.", category: "arcade", categoryLabel: "ARCADE", difficulty: "Hard", accent: "cyan" },
+  { id: "sky-dash-runner", title: "Sky Dash Runner", description: "Dash through a neon skyline, dodge hazards, and collect coins and power-ups in this 3D endless runner.", category: "arcade", categoryLabel: "ARCADE", difficulty: "Medium", accent: "cyan", launchUrl: "/games/sky-dash-runner/index.html" },
   { id: "space-shooter", title: "Space Shooter", description: "Hold the line against descending enemy ships.", category: "arcade", categoryLabel: "ARCADE", difficulty: "Medium", accent: "purple" },
   { id: "target-practice", title: "Target Practice", description: "Hit moving targets before they disappear.", category: "arcade", categoryLabel: "ARCADE", difficulty: "Medium", accent: "orange" },
   { id: "balloon-pop", title: "Balloon Pop", description: "Pop rising balloons before they escape.", category: "arcade", categoryLabel: "ARCADE", difficulty: "Easy", accent: "pink" },
