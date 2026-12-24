@@ -111,6 +111,18 @@ const instructions: Record<GameId, GameInstructions> = {
     scoring: "Distance adds score continuously; each coin is worth 10 points. The double-score power-up doubles both while active.",
     ending: "A collision ends the run unless a shield absorbs it. There is no separate win condition.",
   },
+  "bubble-blast-3d": {
+    introduction: "Aim carefully, match colorful bubbles, and keep the descending ceiling away from your cannon.",
+    about: "Bubble Blast 3D is a bubble-matching puzzle. Connect at least three bubbles of the same color to pop them, build combos, and use bomb, lightning, and rainbow shots as the board gets harder.",
+    steps: ["Start a game and aim toward a bubble cluster.", "Shoot to connect three or more matching colors.", "Swap the current and next bubble when another color is a better fit.", "Keep clearing bubbles before the ceiling reaches the danger line."],
+    keyboard: "Use Left / Right or A / D to aim, Space / Enter / Up to shoot, S / Down to swap bubbles, P / Escape to pause, and R to restart.",
+    mouse: "Move the pointer to aim and click to shoot. Click the small next-bubble preview to swap.",
+    touch: "Drag to aim and release to shoot. Tap the small next-bubble preview to swap.",
+    objective: "Clear bubbles and advance through levels without letting the ceiling reach the danger line.",
+    tips: ["Look for matches that also disconnect bubbles hanging below them.", "Save special shots for dense clusters or difficult rows."],
+    scoring: "Matching bubbles awards points, with extra points for larger matches, combos, and dropped bubbles. Clear levels for a bonus.",
+    ending: "The run ends when the ceiling reaches the danger line. Clear all bubbles in a level to continue.",
+  },
   "space-shooter": {
     introduction: "Dodge descending enemy ships and let your fighter’s automatic fire do the work.",
     about: "Enemies descend from the top of the playfield. Your ship fires automatically; you control its horizontal position.",

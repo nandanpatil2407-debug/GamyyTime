@@ -16,6 +16,7 @@ export function GamePlay({ gameId, onScore }: { gameId: GameId; onScore: (score:
     case "whack-a-mole": return <WhackMoleGame onScore={onScore} />;
     case "sky-gunner": return <SkyGunnerGame onScore={onScore} />;
     case "sky-dash-runner": return <a className="button button-primary" href="/games/sky-dash-runner/index.html">Open Sky Dash Runner</a>;
+    case "bubble-blast-3d": return <a className="button button-primary" href="/games/bubble-blast-3d/index.html">Open Bubble Blast 3D</a>;
     case "space-shooter":
     case "target-practice":
     case "balloon-pop":

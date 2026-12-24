@@ -12,12 +12,12 @@ import Leaderboard from "@/pages/Leaderboard";
 import InfoPage from "@/pages/InfoPage";
 import NotFound from "@/pages/NotFound";
 
-function SkyDashRunnerRedirect() {
+function StandaloneGameRedirect({ title, url }: { title: string; url: string }) {
   useEffect(() => {
-    window.location.replace("/games/sky-dash-runner/index.html");
-  }, []);
+    window.location.replace(url);
+  }, [url]);
 
-  return <div className="page-content wrap">Opening Sky Dash Runner…</div>;
+  return <div className="page-content wrap">Opening {title}…</div>;
 }
 
 export default function App() {
@@ -40,7 +40,8 @@ export default function App() {
           <Route path="/" element={<Home favorites={favorites} onToggleFavorite={handleFavoriteToggle} />} />
           <Route path="/games" element={<Games favorites={favorites} onToggleFavorite={handleFavoriteToggle} />} />
           <Route path="/categories" element={<Categories />} />
-          <Route path="/game/sky-dash-runner" element={<SkyDashRunnerRedirect />} />
+          <Route path="/game/sky-dash-runner" element={<StandaloneGameRedirect title="Sky Dash Runner" url="/games/sky-dash-runner/index.html" />} />
+          <Route path="/game/bubble-blast-3d" element={<StandaloneGameRedirect title="Bubble Blast 3D" url="/games/bubble-blast-3d/index.html" />} />
           <Route path="/game/:slug" element={<GamePage favorites={favorites} onToggleFavorite={handleFavoriteToggle} />} />
           <Route path="/leaderboard" element={<Leaderboard />} />
           <Route path="/about" element={<InfoPage page="about" />} />

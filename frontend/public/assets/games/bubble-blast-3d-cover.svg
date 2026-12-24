@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" role="img" aria-labelledby="title desc">
+  <title id="title">Bubble Blast 3D</title>
+  <desc id="desc">A glowing cannon aims at a colorful cluster of bubbles in a neon puzzle arena.</desc>
+  <defs>
+    <radialGradient id="back" cx=".5" cy=".35" r=".8">
+      <stop stop-color="#54249b"/>
+      <stop offset="1" stop-color="#150a3a"/>
+    </radialGradient>
+    <radialGradient id="cyan" cx=".33" cy=".25">
+      <stop stop-color="#d8fbff"/>
+      <stop offset=".25" stop-color="#66e5ff"/>
+      <stop offset="1" stop-color="#1677b5"/>
+    </radialGradient>
+    <radialGradient id="pink" cx=".33" cy=".25">
+      <stop stop-color="#ffe4f2"/>
+      <stop offset=".25" stop-color="#ff79b5"/>
+      <stop offset="1" stop-color="#b92b77"/>
+    </radialGradient>
+    <radialGradient id="yellow" cx=".33" cy=".25">
+      <stop stop-color="#fffad5"/>
+      <stop offset=".25" stop-color="#ffe65d"/>
+      <stop offset="1" stop-color="#c28720"/>
+    </radialGradient>
+    <filter id="glow"><feGaussianBlur stdDeviation="9" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  </defs>
+  <rect width="1200" height="675" fill="url(#back)"/>
+  <path d="M75 542h1050" stroke="#4dd8ff" stroke-width="3" opacity=".45"/>
+  <rect x="130" y="112" width="940" height="336" rx="28" fill="#10082d" fill-opacity=".52" stroke="#ff5fa8" stroke-opacity=".62" stroke-width="5"/>
+  <path d="M130 112h940" stroke="#ff5fa8" stroke-width="11" filter="url(#glow)"/>
+  <g stroke="#fff" stroke-opacity=".48" stroke-width="3">
+    <circle cx="430" cy="170" r="44" fill="url(#pink)"/><circle cx="516" cy="170" r="44" fill="url(#yellow)"/><circle cx="602" cy="170" r="44" fill="url(#cyan)"/><circle cx="688" cy="170" r="44" fill="url(#pink)"/><circle cx="774" cy="170" r="44" fill="url(#yellow)"/>
+    <circle cx="473" cy="244" r="44" fill="url(#cyan)"/><circle cx="559" cy="244" r="44" fill="url(#pink)"/><circle cx="645" cy="244" r="44" fill="url(#cyan)"/><circle cx="731" cy="244" r="44" fill="url(#pink)"/>
+    <circle cx="430" cy="318" r="44" fill="url(#yellow)"/><circle cx="516" cy="318" r="44" fill="url(#cyan)"/><circle cx="602" cy="318" r="44" fill="url(#yellow)"/><circle cx="688" cy="318" r="44" fill="url(#cyan)"/><circle cx="774" cy="318" r="44" fill="url(#pink)"/>
+  </g>
+  <path d="M600 482 596 349" fill="none" stroke="#fff" stroke-width="5" stroke-dasharray="12 15" opacity=".8"/>
+  <g transform="translate(600 544)" filter="url(#glow)">
+    <ellipse cy="28" rx="87" ry="28" fill="#1b1f5e" stroke="#ffe14d" stroke-width="8"/>
+    <path d="M-39 3v-68a39 39 0 0 1 78 0V3z" fill="#2d4ad8" stroke="#4dd8ff" stroke-width="8"/>
+    <path d="M-29-62h58" stroke="#ffe14d" stroke-width="8"/>
+  </g>
+  <circle cx="860" cy="495" r="31" fill="url(#cyan)" stroke="#fff" stroke-width="3"/>
+  <circle cx="930" cy="495" r="31" fill="url(#pink)" stroke="#fff" stroke-width="3"/>
+  <text x="65" y="77" fill="#fff" font-family="system-ui,sans-serif" font-size="17" font-weight="800" letter-spacing="5">AIM / MATCH / BLAST</text>
+  <text x="65" y="624" fill="#fff" font-family="system-ui,sans-serif" font-size="54" font-weight="900" letter-spacing="2">BUBBLE BLAST <tspan fill="#4dd8ff">3D</tspan></text>
+</svg>

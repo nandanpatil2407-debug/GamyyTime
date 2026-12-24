@@ -16,7 +16,7 @@ interface HomeProps {
 export default function Home({ favorites, onToggleFavorite }: HomeProps) {
   const [search, setSearch] = useState("");
   const navigate = useNavigate();
-  usePageMeta("Free Online Browser Games", "Play twelve free browser games on GamyyTime, from Sky Dash Runner and Space Shooter to Snake and Memory Match — no downloads or account needed.");
+  usePageMeta("Free Online Browser Games", "Play thirteen free browser games on GamyyTime, from Bubble Blast 3D and Sky Dash Runner to Snake and Memory Match — no downloads or account needed.");
   const recent = getRecentGames().map((entry) => games.find((game) => game.id === entry.gameId)).filter((game) => game !== undefined).slice(0, 3);
   const featured = [games[0], games[1], games[2]];
   const popular = [games[0], games[4], games[2]];
@@ -32,7 +32,7 @@ export default function Home({ favorites, onToggleFavorite }: HomeProps) {
       <section className="hero-section wrap" aria-labelledby="hero-heading" data-testid="hero-section">
         <img className="hero-banner-inspiration" src="/assets/categories/gamyytime-hero-banner.webp" alt="" aria-hidden="true" fetchPriority="high" decoding="async" width="1440" height="344" />
         <div className="hero-copy">
-          <div className="hero-kicker" data-testid="hero-kicker"><span className="pulse-dot" /> THE ARCADE IS OPEN <span className="hero-kicker-divider" /> 12 FREE GAMES</div>
+          <div className="hero-kicker" data-testid="hero-kicker"><span className="pulse-dot" /> THE ARCADE IS OPEN <span className="hero-kicker-divider" /> 13 FREE GAMES</div>
           <h1 id="hero-heading" data-testid="hero-heading">Welcome to<br /><span className="hero-emphasis">GamyyTime</span></h1>
           <p className="hero-tagline" data-testid="hero-tagline">Unlimited Fun, One Click Away.</p>
           <p className="hero-description" data-testid="hero-description">Big arcade energy. Small loading times. Pick a game, jump right in, and keep your high scores right here.</p>
@@ -51,7 +51,7 @@ export default function Home({ favorites, onToggleFavorite }: HomeProps) {
           </div>
         </div>
         <div className="hero-visual" aria-label="Featured Neon Snake game" data-testid="hero-feature-card" style={{ backgroundImage: "linear-gradient(145deg, rgb(32 28 58 / 94%), rgb(27 24 52 / 82%)), url('/assets/hero-arcade.svg')" }}>
-          <div className="hero-visual-topline"><span className="hero-live"><span className="pulse-dot" /> READY TO PLAY</span><span className="hero-visual-index">01 / 12</span></div>
+          <div className="hero-visual-topline"><span className="hero-live"><span className="pulse-dot" /> READY TO PLAY</span><span className="hero-visual-index">01 / 13</span></div>
           <div className="hero-orb hero-orb-one" aria-hidden="true" /><div className="hero-orb hero-orb-two" aria-hidden="true" />
           <div className="hero-showcase-board" aria-hidden="true">
             <span className="showcase-grid-line line-one" /><span className="showcase-grid-line line-two" /><span className="showcase-grid-line line-three" />
