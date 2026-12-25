@@ -33,9 +33,9 @@ export default function Home({ favorites, onToggleFavorite }: HomeProps) {
         <img className="hero-banner-inspiration" src="/assets/categories/gamyytime-hero-banner.webp" alt="" aria-hidden="true" fetchPriority="high" decoding="async" width="1440" height="344" />
         <div className="hero-copy">
           <div className="hero-kicker" data-testid="hero-kicker"><span className="pulse-dot" /> THE ARCADE IS OPEN <span className="hero-kicker-divider" /> 13 FREE GAMES</div>
-          <h1 id="hero-heading" data-testid="hero-heading">Welcome to<br /><span className="hero-emphasis">GamyyTime</span></h1>
-          <p className="hero-tagline" data-testid="hero-tagline">Unlimited Fun, One Click Away.</p>
-          <p className="hero-description" data-testid="hero-description">Big arcade energy. Small loading times. Pick a game, jump right in, and keep your high scores right here.</p>
+          <h1 id="hero-heading" data-testid="hero-heading">Unlimited Fun.<br /><span className="hero-emphasis">One Click Away.</span></h1>
+          <p className="hero-tagline" data-testid="hero-tagline">Discover exciting games and play anywhere, anytime.</p>
+          <p className="hero-description" data-testid="hero-description">Pick a quick arcade challenge, puzzle, or classic — jump in instantly and keep every personal best on your device.</p>
           <form className="hero-search" onSubmit={submitSearch} role="search" data-testid="game-search-form">
             <label className="sr-only" htmlFor="home-game-search">Search games</label>
             <Gamepad2 size={19} aria-hidden="true" />

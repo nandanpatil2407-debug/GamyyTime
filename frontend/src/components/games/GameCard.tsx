@@ -1,4 +1,5 @@
 import type { LucideIcon } from "lucide-react";
+import { useRef, type PointerEvent } from "react";
 import { Bookmark, Brain, Crosshair, Grid2X2, Lightbulb, PartyPopper, Rocket, Shield, Target, Worm, Zap } from "lucide-react";
 import { Link } from "react-router-dom";
 import type { Game, GameId } from "@/lib/games";
@@ -45,8 +46,26 @@ interface GameCardProps {
 export function GameCard({ game, favorite, onToggleFavorite, compact = false }: GameCardProps) {
   const Icon = gameIcons[game.id];
   const cover = gameCovers[game.id];
+  const cardRef = useRef<HTMLElement>(null);
+
+  const handlePointerMove = (event: PointerEvent<HTMLElement>) => {
+    if (event.pointerType !== "mouse" || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const card = cardRef.current;
+    if (!card) return;
+    const rect = card.getBoundingClientRect();
+    const x = (event.clientX - rect.left) / rect.width - 0.5;
+    const y = (event.clientY - rect.top) / rect.height - 0.5;
+    card.style.setProperty("--tilt-x", `${(-y * 5).toFixed(2)}deg`);
+    card.style.setProperty("--tilt-y", `${(x * 7).toFixed(2)}deg`);
+  };
+
+  const resetTilt = () => {
+    cardRef.current?.style.setProperty("--tilt-x", "0deg");
+    cardRef.current?.style.setProperty("--tilt-y", "0deg");
+  };
+
   return (
-    <article className={`game-card game-card-${game.accent}${compact ? " game-card-compact" : ""}${cover ? " game-card-has-cover" : ""}`} data-testid={`game-card-${game.id}`}>
+    <article ref={cardRef} onPointerMove={handlePointerMove} onPointerLeave={resetTilt} className={`game-card game-card-${game.accent}${compact ? " game-card-compact" : ""}${cover ? " game-card-has-cover" : ""}`} data-testid={`game-card-${game.id}`}>
       <div className="game-card-art" data-testid={`game-card-art-${game.id}`} style={{ backgroundImage: `linear-gradient(135deg, rgb(15 20 42 / 74%), rgb(30 24 55 / 58%)), url('/assets/game-card-pattern.svg')` }}>
         <span className="game-card-index" data-testid={`game-card-category-${game.id}`}>{game.categoryLabel}</span>
         {cover && <img className="game-cover-image" src={cover} alt="" aria-hidden="true" />}

@@ -42,7 +42,10 @@ export function toggleFavorite(id: GameId): GameId[] {
 }
 
 export function getTheme(): "dark" | "light" {
-  return readJson<"dark" | "light">(THEME_KEY, "dark");
+  const saved = readJson<"dark" | "light" | null>(THEME_KEY, null);
+  if (saved === "dark" || saved === "light") return saved;
+  if (typeof window !== "undefined" && window.matchMedia("(prefers-color-scheme: light)").matches) return "light";
+  return "dark";
 }
 
 export function saveTheme(theme: "dark" | "light") {
