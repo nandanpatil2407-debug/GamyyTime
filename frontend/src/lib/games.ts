@@ -13,7 +13,8 @@ export type GameId =
   | "invaders"
   | "turret-defense"
   | "nitro-street-racing"
-  | "moto-rush";
+  | "moto-rush"
+  | "city-bus-driver";
 
 export type GameCategory = "arcade" | "puzzle" | "classic";
 
@@ -62,6 +63,7 @@ export const games: Game[] = [
   { id: "turret-defense", title: "Turret Defense", description: "Defend the center from enemies on every side.", category: "arcade", categoryLabel: "ARCADE", difficulty: "Hard", accent: "orange" },
   { id: "nitro-street-racing", title: "Nitro Street Racing", description: "A 3D arcade car racing game with three original tracks, traffic, obstacles, checkpoints, nitro boost and lap times. Played with the keyboard or touch buttons in a third-person view.", category: "arcade", categoryLabel: "ARCADE", difficulty: "Hard", accent: "pink" },
   { id: "moto-rush", title: "Moto Rush", description: "A 3D third-person motorcycle racing game. Ride an original bike 4 km through city, forest, desert and night tunnel sections, dodge traffic and obstacles and beat the clock. Keyboard and touch controls.", category: "arcade", categoryLabel: "ARCADE", difficulty: "Hard", accent: "orange" },
+  { id: "city-bus-driver", title: "City Bus Driver", description: "A 3D city bus driving simulator. Drive a six-stop route in an original bus, pick up and drop off passengers, pass checkpoints and keep riders happy. Keyboard and touch controls.", category: "arcade", categoryLabel: "ARCADE", difficulty: "Medium", accent: "cyan" },
 ];
 
 export function getGame(slug: string | undefined): Game | undefined {

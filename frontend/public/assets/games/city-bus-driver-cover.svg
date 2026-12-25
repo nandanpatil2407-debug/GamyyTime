@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" role="img" aria-labelledby="title desc">
+  <title id="title">City Bus Driver</title>
+  <desc id="desc">A city bus follows a glowing route through a modern city at sunset.</desc>
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#17324d"/>
+      <stop offset=".62" stop-color="#327b8b"/>
+      <stop offset="1" stop-color="#f2ae54"/>
+    </linearGradient>
+    <linearGradient id="road" x2="0" y2="1">
+      <stop stop-color="#46515e"/>
+      <stop offset="1" stop-color="#172435"/>
+    </linearGradient>
+    <linearGradient id="bus" x2="1" y2="1">
+      <stop stop-color="#ffc533"/>
+      <stop offset="1" stop-color="#e07b00"/>
+    </linearGradient>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="8" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect width="1200" height="675" fill="url(#sky)"/>
+  <circle cx="934" cy="148" r="95" fill="#ffe5a1" opacity=".8"/>
+  <g fill="#183249">
+    <path d="M0 209h116v241H0zm132 91h99v150h-99zm867-142h115v292H999zm132 91h69v201h-69zM275 258h80v192h-80zm563-74h96v266h-96z"/>
+  </g>
+  <g fill="#baf4e8" opacity=".78">
+    <path d="M25 242h13v22H25zm42 0h13v22H67zm-42 49h13v22H25zm42 0h13v22H67zm900-98h13v22h-13zm42 0h13v22h-13zm-42 49h13v22h-13zm42 0h13v22h-13z"/>
+  </g>
+  <path d="M0 448h1200v227H0z" fill="#183449"/>
+  <path d="M399 448h402l286 227H113z" fill="url(#road)"/>
+  <path d="m399 448-286 227m688-227 286 227" fill="none" stroke="#ffc533" stroke-width="8" filter="url(#glow)"/>
+  <path d="M597 470v32m0 32v39m0 43v49" stroke="#e8f4dc" stroke-width="8" stroke-linecap="round"/>
+  <path d="M472 488v21m-19 35v29m-27 43v35m299-163v21m19 35v29m27 43v35" stroke="#dce8f0" stroke-width="5" opacity=".7"/>
+  <g transform="translate(602 476)" filter="url(#glow)">
+    <ellipse cy="130" rx="102" ry="15" fill="#ffc533" opacity=".4"/>
+    <path d="M-91 19q0-12 15-12h134q20 0 25 18l19 84q3 15-14 17h-167q-15-2-14-17z" fill="url(#bus)" stroke="#fff1ba" stroke-width="5"/>
+    <path d="M-73 20h126l17 48H-73z" fill="#1d3d5b" stroke="#9ce9e9" stroke-width="4"/>
+    <path d="M-31 22v42m45-42v42" stroke="#d8f6f1" stroke-width="4" opacity=".85"/>
+    <path d="M-67 77h139v26H-67z" fill="#ffe6a3" opacity=".9"/>
+    <path d="M-86 104h14m146 0h14" stroke="#fff8d6" stroke-width="10" stroke-linecap="round"/>
+    <path d="M-66 128h25m62 0h25" stroke="#17202d" stroke-width="18" stroke-linecap="round"/>
+    <rect x="-85" y="12" width="22" height="10" rx="3" fill="#ffc533"/>
+  </g>
+  <g fill="#ffd23f" stroke="#fff0a0" stroke-width="3">
+    <circle cx="490" cy="563" r="15"/><circle cx="546" cy="590" r="17"/><circle cx="716" cy="554" r="15"/>
+  </g>
+  <text x="54" y="91" fill="#ffc533" font-family="system-ui, sans-serif" font-size="54" font-weight="900" letter-spacing="2">CITY BUS</text>
+  <text x="57" y="139" fill="#fff" font-family="system-ui, sans-serif" font-size="32" font-weight="900" letter-spacing="6">DRIVER</text>
+  <text x="59" y="171" fill="#c6f4ea" font-family="system-ui, sans-serif" font-size="15" font-weight="700" letter-spacing="4">SIX STOPS · ONE CITY ROUTE</text>
+</svg>

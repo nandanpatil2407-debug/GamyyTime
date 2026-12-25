@@ -5,7 +5,7 @@ export function Footer() {
   return (
     <footer className="site-footer" data-testid="site-footer">
       <div className="footer-arcade-invite wrap">
-        <div><span className="eyebrow">THE NEXT ROUND IS YOURS</span><h2>Find your new <span>favorite.</span></h2><p>Fifteen quick ways to make a break feel like play.</p></div>
+        <div><span className="eyebrow">THE NEXT ROUND IS YOURS</span><h2>Find your new <span>favorite.</span></h2><p>Sixteen quick ways to make a break feel like play.</p></div>
         <Link to="/games" className="button button-primary" data-testid="footer-play-cta">Pick a game <MoveUpRight size={16} /></Link>
         <span className="footer-invite-orb" aria-hidden="true" />
       </div>

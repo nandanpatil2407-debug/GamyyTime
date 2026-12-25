@@ -1283,6 +1283,17 @@ a { color: inherit; text-decoration: none; }
 @media (max-width: 560px) {
   .moto-game-frame { min-height: 390px; aspect-ratio: auto; }
 }
+.game-stage-body-city-bus { min-height: 0; padding: 0; display: block; }
+.city-bus-game-shell { width: 100%; min-width: 0; overflow: hidden; border-radius: 0 0 19px 19px; background: #17324d; }
+.city-bus-game-frame { display: block; width: 100%; height: auto; min-height: 420px; aspect-ratio: 16 / 9; border: 0; background: #17324d; }
+.city-bus-game-toolbar { min-height: 48px; padding: 7px 12px; display: flex; align-items: center; justify-content: space-between; gap: 12px; background: #17324d; }
+.city-bus-game-toolbar .button { min-height: 32px; padding-inline: 12px; font-size: 10px; }
+.city-bus-game-toolbar [role="status"] { color: #ff9aab; font-size: 10px; }
+.city-bus-game-shell:fullscreen { width: 100vw; height: 100dvh; padding: 8px; display: flex; flex-direction: column; border-radius: 0; }
+.city-bus-game-shell:fullscreen .city-bus-game-frame { flex: 1; min-height: 0; aspect-ratio: auto; }
+@media (max-width: 560px) {
+  .city-bus-game-frame { min-height: 390px; aspect-ratio: auto; }
+}
 
 /* Homepage heading and header search are intentionally last so they win over legacy page rules above. */
 .hero-copy h1 {

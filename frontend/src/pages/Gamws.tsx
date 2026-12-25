@@ -40,7 +40,7 @@ export default function Games({ favorites, onToggleFavorite }: GamesProps) {
   return (
     <div className="page-content wrap" data-testid="games-page">
       <div className="page-kicker" data-testid="games-kicker">THE ARCADE <span>/</span> GAME LIBRARY</div>
-      <div className="page-title-row"><div><h1 data-testid="games-page-heading">Find your next <span>favorite.</span></h1><p data-testid="games-page-description">Fifteen browser games, from quick arcade rounds to familiar classics. Pick one and you’re already playing.</p></div><span className="game-count-badge" data-testid="games-count">{filtered.length} {filtered.length === 1 ? "game" : "games"}</span></div>
+      <div className="page-title-row"><div><h1 data-testid="games-page-heading">Find your next <span>favorite.</span></h1><p data-testid="games-page-description">Sixteen browser games, from quick arcade rounds to familiar classics. Pick one and you’re already playing.</p></div><span className="game-count-badge" data-testid="games-count">{filtered.length} {filtered.length === 1 ? "game" : "games"}</span></div>
       <div className="catalog-toolbar">
         <label className="catalog-search"><Search size={17} /><span className="sr-only">Search games</span><input type="search" value={query} onChange={(event) => updateParam("q", event.target.value)} placeholder="Search games..." data-testid="games-search-input" />{query && <button type="button" onClick={() => updateParam("q", "")} aria-label="Clear search" data-testid="games-search-clear"><X size={15} /></button>}</label>
         <label className="catalog-sort"><span className="sr-only">Sort games</span><select value={sort} onChange={(event) => updateParam("sort", event.target.value)} aria-label="Sort games" data-testid="games-sort">

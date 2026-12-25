@@ -148,6 +148,18 @@ const instructions: Record<GameId, GameInstructions> = {
     scoring: "Distance adds points, faster riding doubles distance points, close passes and checkpoints add bonuses, and finishing rewards remaining time and lives.",
     ending: "The ride is won at 4 km. It ends in defeat when time expires or all three lives are lost.",
   },
+  "city-bus-driver": {
+    introduction: "Complete a six-stop city route, collect passengers, and bring them safely to their destinations.",
+    about: "City Bus Driver is a 3D bus simulator with passenger pickup and drop-off stops, route checkpoints, traffic, and rider satisfaction. Drive calmly and arrive at each stop to keep the route moving.",
+    steps: ["Follow the yellow arrow to the next stop or checkpoint.", "Slow down and stop near a passenger shelter to open the doors.", "Wait for passengers to board and leave before continuing.", "Complete the six-stop route while keeping riders happy."],
+    keyboard: "Use Left / Right or A / D to steer, Up / W to accelerate, and Down / S or Space to brake. Press E to switch Drive / Reverse while stopped, C to change camera, H to honk, P or Escape to pause, and R to restart.",
+    mouse: "There are no mouse-specific driving controls.",
+    touch: "Use the on-screen arrows, Gas, Brake, D / R, View, and Horn buttons.",
+    objective: "Complete the six-stop route and safely deliver all passengers before time expires or rider satisfaction reaches zero.",
+    tips: ["Stop close to each shelter and wait for the door cycle to finish.", "Keep below 40 km/h and brake gently to avoid upsetting passengers."],
+    scoring: "Score is based on rider satisfaction, passengers delivered, and remaining time on a completed route.",
+    ending: "The route is complete after the Central Terminus stop. The shift ends if the timer expires or rider satisfaction reaches zero.",
+  },
   "space-shooter": {
     introduction: "Dodge descending enemy ships and let your fighter’s automatic fire do the work.",
     about: "Enemies descend from the top of the playfield. Your ship fires automatically; you control its horizontal position.",
@@ -256,7 +268,7 @@ export default function GamePage({ favorites, onToggleFavorite }: GamePageProps)
         <div className="game-main-column">
           <section id="playable-game" className={`game-stage game-stage-${game.accent}`} aria-labelledby="game-title" data-testid="game-stage">
             <div className="game-stage-heading"><div><h1 id="game-title" data-testid="game-title">{game.title}</h1><p data-testid="game-description">{game.description}</p></div><div className="game-stage-actions"><button type="button" className={`icon-button game-favorite-button${isFavorite ? " is-favorite" : ""}`} onClick={() => onToggleFavorite(game.id)} aria-label={`${isFavorite ? "Remove from" : "Add to"} favorites`} aria-pressed={isFavorite} data-testid="game-favorite-toggle"><Bookmark size={17} fill={isFavorite ? "currentColor" : "none"} /></button><button type="button" className="button button-secondary game-page-restart" onClick={() => setRestartKey((key) => key + 1)} data-testid="game-restart-button"><RotateCcw size={15} /> Restart</button></div></div>
-            <div className={`game-stage-body${game.id === "nitro-street-racing" ? " game-stage-body-nitro" : game.id === "moto-rush" ? " game-stage-body-moto" : ""}`} data-testid="game-stage-body"><GamePlay key={`${game.id}-${restartKey}`} gameId={game.id} onScore={handleScore} /></div>
+            <div className={`game-stage-body${game.id === "nitro-street-racing" ? " game-stage-body-nitro" : game.id === "moto-rush" ? " game-stage-body-moto" : game.id === "city-bus-driver" ? " game-stage-body-city-bus" : ""}`} data-testid="game-stage-body"><GamePlay key={`${game.id}-${restartKey}`} gameId={game.id} onScore={handleScore} /></div>
             <div className="game-stage-bottom"><span data-testid="game-controls-hint">Keyboard, mouse, and touch controls are in the guide below.</span><span className="game-best-score" data-testid="game-best-score"><Trophy size={14} /> Best <b>{bestScore}</b></span></div>
           </section>
           <section className="game-guide" aria-labelledby="instruction-title" data-testid="game-instructions-panel">
