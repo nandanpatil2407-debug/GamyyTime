@@ -4,6 +4,11 @@ import { MoveUpRight } from "lucide-react";
 export function Footer() {
   return (
     <footer className="site-footer" data-testid="site-footer">
+      <div className="footer-arcade-invite wrap">
+        <div><span className="eyebrow">THE NEXT ROUND IS YOURS</span><h2>Find your new <span>favorite.</span></h2><p>Thirteen quick ways to make a break feel like play.</p></div>
+        <Link to="/games" className="button button-primary" data-testid="footer-play-cta">Pick a game <MoveUpRight size={16} /></Link>
+        <span className="footer-invite-orb" aria-hidden="true" />
+      </div>
       <div className="footer-top wrap">
         <div className="footer-brand-block">
           <Link to="/" className="brand-lockup footer-brand" data-testid="footer-brand-link">

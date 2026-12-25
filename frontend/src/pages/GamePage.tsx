@@ -9,6 +9,7 @@ import { getBestScore, getTopScores, recordRecentGame, recordScore } from "@/lib
 import type { ScoreEntry } from "@/lib/localStore";
 import { getGame, games } from "@/lib/games";
 import type { GameId } from "@/lib/games";
+import { gameCovers } from "@/lib/gameCovers";
 import { usePageMeta } from "@/lib/usePageMeta";
 
 interface GamePageProps { favorites: GameId[]; onToggleFavorite: (id: GameId) => void }
@@ -222,9 +223,14 @@ export default function GamePage({ favorites, onToggleFavorite }: GamePageProps)
   return (
     <div className="game-page wrap" data-testid="game-page">
       <div className="game-page-topline"><Link to="/games" className="back-link" data-testid="game-back-button"><ArrowLeft size={16} /> Back to games</Link><span className="page-kicker" data-testid="game-page-category">{game.categoryLabel}</span></div>
+      <section className="game-room-banner" data-testid="game-room-banner">
+        <img src={gameCovers[game.id]} alt="" aria-hidden="true" />
+        <div className="game-room-banner-copy"><span className="eyebrow"><span className="pulse-dot" /> ARCADE READY</span><strong>One click from your next high score.</strong><span>Pick up, play, and make this round yours.</span></div>
+        <a className="game-room-jump" href="#playable-game">Jump into the game <ArrowLeft size={15} /></a>
+      </section>
       <div className="game-page-grid">
         <div className="game-main-column">
-          <section className={`game-stage game-stage-${game.accent}`} aria-labelledby="game-title" data-testid="game-stage">
+          <section id="playable-game" className={`game-stage game-stage-${game.accent}`} aria-labelledby="game-title" data-testid="game-stage">
             <div className="game-stage-heading"><div><h1 id="game-title" data-testid="game-title">{game.title}</h1><p data-testid="game-description">{game.description}</p></div><div className="game-stage-actions"><button type="button" className={`icon-button game-favorite-button${isFavorite ? " is-favorite" : ""}`} onClick={() => onToggleFavorite(game.id)} aria-label={`${isFavorite ? "Remove from" : "Add to"} favorites`} aria-pressed={isFavorite} data-testid="game-favorite-toggle"><Bookmark size={17} fill={isFavorite ? "currentColor" : "none"} /></button><button type="button" className="button button-secondary game-page-restart" onClick={() => setRestartKey((key) => key + 1)} data-testid="game-restart-button"><RotateCcw size={15} /> Restart</button></div></div>
             <div className="game-stage-body" data-testid="game-stage-body"><GamePlay key={`${game.id}-${restartKey}`} gameId={game.id} onScore={handleScore} /></div>
             <div className="game-stage-bottom"><span data-testid="game-controls-hint">Keyboard, mouse, and touch controls are in the guide below.</span><span className="game-best-score" data-testid="game-best-score"><Trophy size={14} /> Best <b>{bestScore}</b></span></div>

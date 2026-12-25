@@ -1,8 +1,9 @@
 import type { LucideIcon } from "lucide-react";
 import { useRef, type PointerEvent } from "react";
-import { Bookmark, Brain, Crosshair, Grid2X2, Lightbulb, PartyPopper, Rocket, Shield, Target, Worm, Zap } from "lucide-react";
+import { ArrowUpRight, Bookmark, Brain, Crosshair, Grid2X2, Lightbulb, PartyPopper, Rocket, Shield, Target, Worm, Zap } from "lucide-react";
 import { Link } from "react-router-dom";
 import type { Game, GameId } from "@/lib/games";
+import { gameCovers } from "@/lib/gameCovers";
 
 const gameIcons: Record<GameId, LucideIcon> = {
   snake: Worm,
@@ -18,22 +19,6 @@ const gameIcons: Record<GameId, LucideIcon> = {
   "balloon-pop": PartyPopper,
   invaders: Zap,
   "turret-defense": Shield,
-};
-
-const gameCovers: Partial<Record<GameId, string>> = {
-  "whack-a-mole": "/assets/games/whack-a-mole-thumbnail.png",
-  "guess-the-number": "/assets/games/guess-the-number-thumbnail.png",
-  "memory-match": "/assets/games/memory-match-thumbnail.png",
-  "tic-tac-toe": "/assets/games/tic-tac-toe-thumbnail.png",
-  snake: "/assets/games/snake-thumbnail.png",
-  "sky-gunner": "/games/sky-gunner/assets/sky-gunner-game-thumbnail.png",
-  "sky-dash-runner": "/assets/games/sky-dash-runner-cover.svg",
-  "bubble-blast-3d": "/assets/games/bubble-blast-3d-cover.svg",
-  "space-shooter": "/assets/games/space-shooter-cover.svg",
-  "target-practice": "/assets/games/target-practice-cover.svg",
-  "balloon-pop": "/assets/games/balloon-pop-cover.svg",
-  invaders: "/assets/games/invaders-cover.svg",
-  "turret-defense": "/assets/games/turret-defense-cover.svg",
 };
 
 interface GameCardProps {
@@ -69,6 +54,7 @@ export function GameCard({ game, favorite, onToggleFavorite, compact = false }: 
       <div className="game-card-art" data-testid={`game-card-art-${game.id}`} style={{ backgroundImage: `linear-gradient(135deg, rgb(15 20 42 / 74%), rgb(30 24 55 / 58%)), url('/assets/game-card-pattern.svg')` }}>
         <span className="game-card-index" data-testid={`game-card-category-${game.id}`}>{game.categoryLabel}</span>
         {cover && <img className="game-cover-image" src={cover} alt="" aria-hidden="true" />}
+        <span className="game-card-art-play" aria-hidden="true"><span>QUICK PLAY</span><ArrowUpRight size={15} /></span>
         <span className="game-icon-orbit" aria-hidden="true"><Icon size={compact ? 28 : 37} strokeWidth={1.7} /></span>
         <span className="game-art-lines" aria-hidden="true" />
         <button

@@ -1,6 +1,6 @@
-import { useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
-import { Heart, Menu, Moon, Sun, Trophy, X } from "lucide-react";
+import { useState, type FormEvent } from "react";
+import { Link, useLocation, useNavigate } from "react-router-dom";
+import { ArrowRight, Heart, Menu, Moon, Search, Sun, Trophy, X } from "lucide-react";
 
 interface NavbarProps {
   theme: "dark" | "light";
@@ -19,7 +19,17 @@ const links = [
 export function Navbar({ theme, onThemeToggle, favoriteCount }: NavbarProps) {
   const [menuOpen, setMenuOpen] = useState(false);
   const navigate = useNavigate();
+  const { pathname } = useLocation();
   const closeMenu = () => setMenuOpen(false);
+  const [search, setSearch] = useState("");
+
+  const submitSearch = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    const query = search.trim();
+    navigate(`/games${query ? `?q=${encodeURIComponent(query)}` : ""}`);
+    setSearch("");
+    closeMenu();
+  };
 
   return (
     <header className="site-header" data-testid="site-header">
@@ -29,10 +39,16 @@ export function Navbar({ theme, onThemeToggle, favoriteCount }: NavbarProps) {
         </Link>
 
         <nav className="desktop-nav" aria-label="Main navigation" data-testid="desktop-navigation">
-          {links.map((link) => <Link key={link.to} to={link.to} data-testid={link.testId}>{link.label}</Link>)}
+          {links.map((link) => <Link key={link.to} to={link.to} aria-current={pathname === link.to ? "page" : undefined} data-testid={link.testId}>{link.label}</Link>)}
         </nav>
 
         <div className="header-actions">
+          <form className="nav-search-form" onSubmit={submitSearch} role="search" data-testid="nav-search-form">
+            <label className="sr-only" htmlFor="nav-game-search">Search games</label>
+            <Search size={16} aria-hidden="true" />
+            <input id="nav-game-search" type="search" value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Search games" data-testid="nav-search-input" />
+            <button type="submit" className="nav-search-submit" aria-label="Search games" data-testid="nav-search-submit"><ArrowRight size={15} /></button>
+          </form>
           <button
             className="icon-button favorites-nav-button"
             type="button"
@@ -53,12 +69,13 @@ export function Navbar({ theme, onThemeToggle, favoriteCount }: NavbarProps) {
           <button className="icon-button mobile-menu-button" type="button" onClick={() => setMenuOpen((value) => !value)} aria-label={menuOpen ? "Close menu" : "Open menu"} aria-expanded={menuOpen} data-testid="mobile-menu-toggle">
             {menuOpen ? <X size={19} /> : <Menu size={19} />}
           </button>
+          <span className="nav-availability"><span className="pulse-dot" /> OPEN ARCADE</span>
           <Link to="/games" className="button button-primary header-play" data-testid="nav-explore-cta">Play now <span aria-hidden="true">↗</span></Link>
         </div>
       </div>
       {menuOpen && (
         <nav className="mobile-nav" aria-label="Mobile navigation" data-testid="mobile-navigation">
-          {links.map((link) => <Link key={link.to} to={link.to} onClick={closeMenu} data-testid={`${link.testId}-mobile`}>{link.label}</Link>)}
+          {links.map((link) => <Link key={link.to} to={link.to} aria-current={pathname === link.to ? "page" : undefined} onClick={closeMenu} data-testid={`${link.testId}-mobile`}>{link.label}</Link>)}
           <Link to="/leaderboard" onClick={closeMenu} data-testid="nav-link-leaderboard-mobile">Leaderboard</Link>
         </nav>
       )}
