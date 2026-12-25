@@ -136,6 +136,18 @@ const instructions: Record<GameId, GameInstructions> = {
     scoring: "Distance and checkpoints add points. Nitro increases distance points, near misses award bonuses, and crashes subtract points.",
     ending: "The race is won after three laps. It ends in defeat if the timer reaches zero first.",
   },
+  "moto-rush": {
+    introduction: "Ride 4 km across four changing environments while dodging traffic and roadblocks.",
+    about: "Moto Rush is a 3D third-person motorcycle racer with city, forest, desert, and night tunnel sections. Checkpoints add time, while three crashes end the run.",
+    steps: ["Start a ride from the opening screen.", "Steer around cars and barriers while keeping the bike on the road.", "Pass checkpoints to earn extra time.", "Reach 4 km before the timer expires or you run out of lives."],
+    keyboard: "Use Left / Right or A / D to steer, Up / W to accelerate, and Down / S or Space to brake. Press P or Escape to pause and R to restart.",
+    mouse: "There are no mouse-specific gameplay controls.",
+    touch: "Use the on-screen arrows, Gas, and Brake buttons to ride.",
+    objective: "Reach 4 km before the timer expires while avoiding traffic and barriers.",
+    tips: ["Stay centered when possible so bends do not push you off the road.", "Avoid collisions to preserve lives and use checkpoints to extend your time."],
+    scoring: "Distance adds points, faster riding doubles distance points, close passes and checkpoints add bonuses, and finishing rewards remaining time and lives.",
+    ending: "The ride is won at 4 km. It ends in defeat when time expires or all three lives are lost.",
+  },
   "space-shooter": {
     introduction: "Dodge descending enemy ships and let your fighter’s automatic fire do the work.",
     about: "Enemies descend from the top of the playfield. Your ship fires automatically; you control its horizontal position.",
@@ -244,7 +256,7 @@ export default function GamePage({ favorites, onToggleFavorite }: GamePageProps)
         <div className="game-main-column">
           <section id="playable-game" className={`game-stage game-stage-${game.accent}`} aria-labelledby="game-title" data-testid="game-stage">
             <div className="game-stage-heading"><div><h1 id="game-title" data-testid="game-title">{game.title}</h1><p data-testid="game-description">{game.description}</p></div><div className="game-stage-actions"><button type="button" className={`icon-button game-favorite-button${isFavorite ? " is-favorite" : ""}`} onClick={() => onToggleFavorite(game.id)} aria-label={`${isFavorite ? "Remove from" : "Add to"} favorites`} aria-pressed={isFavorite} data-testid="game-favorite-toggle"><Bookmark size={17} fill={isFavorite ? "currentColor" : "none"} /></button><button type="button" className="button button-secondary game-page-restart" onClick={() => setRestartKey((key) => key + 1)} data-testid="game-restart-button"><RotateCcw size={15} /> Restart</button></div></div>
-            <div className={`game-stage-body${game.id === "nitro-street-racing" ? " game-stage-body-nitro" : ""}`} data-testid="game-stage-body"><GamePlay key={`${game.id}-${restartKey}`} gameId={game.id} onScore={handleScore} /></div>
+            <div className={`game-stage-body${game.id === "nitro-street-racing" ? " game-stage-body-nitro" : game.id === "moto-rush" ? " game-stage-body-moto" : ""}`} data-testid="game-stage-body"><GamePlay key={`${game.id}-${restartKey}`} gameId={game.id} onScore={handleScore} /></div>
             <div className="game-stage-bottom"><span data-testid="game-controls-hint">Keyboard, mouse, and touch controls are in the guide below.</span><span className="game-best-score" data-testid="game-best-score"><Trophy size={14} /> Best <b>{bestScore}</b></span></div>
           </section>
           <section className="game-guide" aria-labelledby="instruction-title" data-testid="game-instructions-panel">

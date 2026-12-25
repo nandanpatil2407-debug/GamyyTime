@@ -1272,6 +1272,17 @@ a { color: inherit; text-decoration: none; }
   .nitro-game-frame { min-height: 390px; aspect-ratio: auto; }
   .game-stage-body-nitro { padding: 0; }
 }
+.game-stage-body-moto { min-height: 0; padding: 0; display: block; }
+.moto-game-shell { width: 100%; min-width: 0; overflow: hidden; border-radius: 0 0 19px 19px; background: #102a30; }
+.moto-game-frame { display: block; width: 100%; height: auto; min-height: 420px; aspect-ratio: 16 / 9; border: 0; background: #102a30; }
+.moto-game-toolbar { min-height: 48px; padding: 7px 12px; display: flex; align-items: center; justify-content: space-between; gap: 12px; background: #102a30; }
+.moto-game-toolbar .button { min-height: 32px; padding-inline: 12px; font-size: 10px; }
+.moto-game-toolbar [role="status"] { color: #ff9aab; font-size: 10px; }
+.moto-game-shell:fullscreen { width: 100vw; height: 100dvh; padding: 8px; display: flex; flex-direction: column; border-radius: 0; }
+.moto-game-shell:fullscreen .moto-game-frame { flex: 1; min-height: 0; aspect-ratio: auto; }
+@media (max-width: 560px) {
+  .moto-game-frame { min-height: 390px; aspect-ratio: auto; }
+}
 
 /* Homepage heading and header search are intentionally last so they win over legacy page rules above. */
 .hero-copy h1 {

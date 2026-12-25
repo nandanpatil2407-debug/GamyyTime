@@ -12,7 +12,8 @@ export type GameId =
   | "balloon-pop"
   | "invaders"
   | "turret-defense"
-  | "nitro-street-racing";
+  | "nitro-street-racing"
+  | "moto-rush";
 
 export type GameCategory = "arcade" | "puzzle" | "classic";
 
@@ -60,6 +61,7 @@ export const games: Game[] = [
   { id: "invaders", title: "Invaders", description: "Clear the formation and survive faster waves.", category: "classic", categoryLabel: "CLASSIC", difficulty: "Hard", accent: "lime" },
   { id: "turret-defense", title: "Turret Defense", description: "Defend the center from enemies on every side.", category: "arcade", categoryLabel: "ARCADE", difficulty: "Hard", accent: "orange" },
   { id: "nitro-street-racing", title: "Nitro Street Racing", description: "A 3D arcade car racing game with three original tracks, traffic, obstacles, checkpoints, nitro boost and lap times. Played with the keyboard or touch buttons in a third-person view.", category: "arcade", categoryLabel: "ARCADE", difficulty: "Hard", accent: "pink" },
+  { id: "moto-rush", title: "Moto Rush", description: "A 3D third-person motorcycle racing game. Ride an original bike 4 km through city, forest, desert and night tunnel sections, dodge traffic and obstacles and beat the clock. Keyboard and touch controls.", category: "arcade", categoryLabel: "ARCADE", difficulty: "Hard", accent: "orange" },
 ];
 
 export function getGame(slug: string | undefined): Game | undefined {

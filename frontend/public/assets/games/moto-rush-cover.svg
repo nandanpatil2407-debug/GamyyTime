@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" role="img" aria-labelledby="title desc">
+  <title id="title">Moto Rush</title>
+  <desc id="desc">A rider races a red motorcycle through a neon-lit city road.</desc>
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#102b37"/>
+      <stop offset=".62" stop-color="#275b60"/>
+      <stop offset="1" stop-color="#122535"/>
+    </linearGradient>
+    <linearGradient id="road" x2="0" y2="1">
+      <stop stop-color="#394047"/>
+      <stop offset="1" stop-color="#121923"/>
+    </linearGradient>
+    <linearGradient id="bike" x2="1" y2="1">
+      <stop stop-color="#ffb02e"/>
+      <stop offset="1" stop-color="#ed4b21"/>
+    </linearGradient>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="8" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect width="1200" height="675" fill="url(#sky)"/>
+  <circle cx="906" cy="142" r="95" fill="#ffb843" opacity=".23"/>
+  <g fill="#132838">
+    <path d="M0 198h124v250H0zm143 77h105v173H143zm865-149h113v299h-113zm130 94h62v205h-62zM277 238h79v210h-79zm563-57h90v267h-90z"/>
+  </g>
+  <g fill="#7cf2de" opacity=".8">
+    <path d="M26 228h13v23H26zm44 0h13v23H70zm-44 51h13v23H26zm44 0h13v23H70zm887-106h13v23h-13zm42 0h13v23h-13zm-42 51h13v23h-13zm42 0h13v23h-13z"/>
+  </g>
+  <path d="M0 449h1200v226H0z" fill="#11212b"/>
+  <path d="M402 449h396l286 226H116z" fill="url(#road)"/>
+  <path d="m402 449-286 226m682-226 286 226" fill="none" stroke="#ff7a18" stroke-width="8" filter="url(#glow)"/>
+  <path d="M596 470v32m0 32v39m0 43v49" stroke="#7cf2de" stroke-width="8" stroke-linecap="round"/>
+  <path d="M479 487v22m-19 35v29m-27 43v35m299-164v22m19 35v29m27 43v35" stroke="#d4fff2" stroke-width="5" opacity=".72"/>
+  <g transform="translate(604 493)" filter="url(#glow)">
+    <ellipse cy="119" rx="63" ry="12" fill="#ff7a18" opacity=".46"/>
+    <circle cx="-24" cy="107" r="28" fill="#101620" stroke="#d9e3e8" stroke-width="7"/>
+    <circle cx="32" cy="111" r="27" fill="#101620" stroke="#d9e3e8" stroke-width="7"/>
+    <path d="m-23 107 29-34 25 38-42-5 16-43 28 10 5 38" fill="none" stroke="url(#bike)" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="m-4 64 18-22 25 4 17 20-30 6-14-10" fill="#1be1d2" stroke="#b8fff4" stroke-width="4" stroke-linejoin="round"/>
+    <path d="m8 43-7-25 24-18 21 9 2 17-17 10-12 17m19-20 24 6 16 17m-53-6-32 19" fill="none" stroke="#182233" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="m-39 99-21 12m97-2 17 13" stroke="#ffb02e" stroke-width="8" stroke-linecap="round"/>
+  </g>
+  <g fill="#ffd23f" stroke="#fff0a0" stroke-width="3">
+    <circle cx="491" cy="563" r="15"/><circle cx="547" cy="590" r="17"/><circle cx="716" cy="554" r="15"/>
+  </g>
+  <text x="54" y="91" fill="#ff9a32" font-family="system-ui, sans-serif" font-size="61" font-weight="900" letter-spacing="3">MOTO</text>
+  <text x="58" y="142" fill="#fff" font-family="system-ui, sans-serif" font-size="39" font-weight="900" letter-spacing="6">RUSH</text>
+  <text x="60" y="174" fill="#aaf9e9" font-family="system-ui, sans-serif" font-size="15" font-weight="700" letter-spacing="4">4 KM · FOUR WORLDS · FULL THROTTLE</text>
+</svg>
