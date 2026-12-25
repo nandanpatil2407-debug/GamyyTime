@@ -11,7 +11,8 @@ export type GameId =
   | "target-practice"
   | "balloon-pop"
   | "invaders"
-  | "turret-defense";
+  | "turret-defense"
+  | "nitro-street-racing";
 
 export type GameCategory = "arcade" | "puzzle" | "classic";
 
@@ -58,6 +59,7 @@ export const games: Game[] = [
   { id: "balloon-pop", title: "Balloon Pop", description: "Pop rising balloons before they escape.", category: "arcade", categoryLabel: "ARCADE", difficulty: "Easy", accent: "pink" },
   { id: "invaders", title: "Invaders", description: "Clear the formation and survive faster waves.", category: "classic", categoryLabel: "CLASSIC", difficulty: "Hard", accent: "lime" },
   { id: "turret-defense", title: "Turret Defense", description: "Defend the center from enemies on every side.", category: "arcade", categoryLabel: "ARCADE", difficulty: "Hard", accent: "orange" },
+  { id: "nitro-street-racing", title: "Nitro Street Racing", description: "A 3D arcade car racing game with three original tracks, traffic, obstacles, checkpoints, nitro boost and lap times. Played with the keyboard or touch buttons in a third-person view.", category: "arcade", categoryLabel: "ARCADE", difficulty: "Hard", accent: "pink" },
 ];
 
 export function getGame(slug: string | undefined): Game | undefined {

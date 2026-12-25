@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" role="img" aria-labelledby="title desc">
+  <title id="title">Nitro Street Racing</title>
+  <desc id="desc">A red sports car races along a neon road with a blue nitro trail.</desc>
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#11102d"/>
+      <stop offset=".62" stop-color="#35204b"/>
+      <stop offset="1" stop-color="#11152b"/>
+    </linearGradient>
+    <linearGradient id="road" x2="0" y2="1">
+      <stop stop-color="#292743"/>
+      <stop offset="1" stop-color="#0b0c1a"/>
+    </linearGradient>
+    <linearGradient id="car" x2="1" y2="1">
+      <stop stop-color="#ff7091"/>
+      <stop offset="1" stop-color="#f42d56"/>
+    </linearGradient>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="9" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect width="1200" height="675" fill="url(#sky)"/>
+  <circle cx="925" cy="158" r="92" fill="#ff416b" opacity=".22"/>
+  <g fill="#15162f">
+    <path d="M0 206h118v243H0zm134 94h108v149H134zm864-146h116v303H998zm132 91h70v212h-70zM275 256h77v193h-77zm570-73h96v266h-96z"/>
+  </g>
+  <g fill="#50deff" opacity=".75">
+    <path d="M26 238h13v22H26zm43 0h13v22H69zm-43 50h13v22H26zm43 0h13v22H69zm892-102h13v22h-13zm42 0h13v22h-13zm-42 51h13v22h-13zm42 0h13v22h-13z"/>
+  </g>
+  <path d="M0 447h1200v228H0z" fill="#101426"/>
+  <path d="M400 447h400l286 228H114z" fill="url(#road)"/>
+  <path d="m400 447-286 228m686-228 286 228" fill="none" stroke="#ff456a" stroke-width="8" filter="url(#glow)"/>
+  <path d="M596 470v32m0 32v39m0 43v49" stroke="#52e8ff" stroke-width="8" stroke-linecap="round"/>
+  <path d="M485 485v22m-20 36v28m-29 44v35m276-165v22m20 36v28m29 44v35" stroke="#b8faff" stroke-width="5" opacity=".7"/>
+  <g transform="translate(600 479)" filter="url(#glow)">
+    <path d="M-19 52-55 130l33-14 17-44 17 44 33 14-36-78z" fill="#35e0ff" opacity=".8"/>
+    <ellipse cy="111" rx="72" ry="15" fill="#ff3d68" opacity=".5"/>
+    <path d="M-53 34q5-25 34-31h38q29 6 34 31l17 48q3 10-10 14h-120q-13-4-10-14z" fill="url(#car)" stroke="#ffb6c3" stroke-width="5"/>
+    <path d="M-35 22q8-11 20-12h30q12 1 20 12l8 18h-86z" fill="#15243d" stroke="#56e7ff" stroke-width="4"/>
+    <path d="M-42 66h84" stroke="#ffd8dc" stroke-width="5" opacity=".75"/>
+    <path d="M-49 61h14m70 0h14" stroke="#fff4c0" stroke-width="8" stroke-linecap="round"/>
+    <path d="M-45 91h20m50 0h20" stroke="#11131f" stroke-width="12" stroke-linecap="round"/>
+  </g>
+  <g fill="#ffd23f" stroke="#fff0a0" stroke-width="3">
+    <circle cx="490" cy="562" r="15"/><circle cx="546" cy="592" r="17"/><circle cx="716" cy="555" r="15"/>
+  </g>
+  <text x="54" y="91" fill="#ff5979" font-family="system-ui, sans-serif" font-size="55" font-weight="900" letter-spacing="2">NITRO</text>
+  <text x="57" y="137" fill="#fff" font-family="system-ui, sans-serif" font-size="31" font-weight="800" letter-spacing="4">STREET RACING</text>
+  <text x="59" y="169" fill="#b9ddf3" font-family="system-ui, sans-serif" font-size="15" font-weight="700" letter-spacing="4">THREE TRACKS · FULL THROTTLE</text>
+</svg>

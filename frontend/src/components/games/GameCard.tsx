@@ -1,6 +1,6 @@
 import type { LucideIcon } from "lucide-react";
 import { useRef, type PointerEvent } from "react";
-import { ArrowUpRight, Bookmark, Brain, Crosshair, Grid2X2, Lightbulb, PartyPopper, Rocket, Shield, Target, Worm, Zap } from "lucide-react";
+import { ArrowUpRight, Bookmark, Brain, CarFront, Crosshair, Grid2X2, Lightbulb, PartyPopper, Rocket, Shield, Target, Worm, Zap } from "lucide-react";
 import { Link } from "react-router-dom";
 import type { Game, GameId } from "@/lib/games";
 import { gameCovers } from "@/lib/gameCovers";
@@ -19,6 +19,7 @@ const gameIcons: Record<GameId, LucideIcon> = {
   "balloon-pop": PartyPopper,
   invaders: Zap,
   "turret-defense": Shield,
+  "nitro-street-racing": CarFront,
 };
 
 interface GameCardProps {
@@ -65,7 +66,7 @@ export function GameCard({ game, favorite, onToggleFavorite, compact = false }: 
           onClick={() => onToggleFavorite(game.id)}
           data-testid={`favorite-toggle-${game.id}`}
         ><Bookmark size={17} fill={favorite ? "currentColor" : "none"} /></button>
-        <span className="game-art-word" aria-hidden="true">{game.id === "snake" ? "SCORE UP" : game.id === "memory-match" ? "FLIP IT" : game.id === "tic-tac-toe" ? "YOUR MOVE" : game.id === "guess-the-number" ? "THINK FAST" : game.id === "sky-gunner" ? "LOCK ON" : game.id === "space-shooter" ? "BLAST OFF" : game.id === "target-practice" ? "BULLSEYE" : game.id === "balloon-pop" ? "POP!" : game.id === "invaders" ? "WAVE INBOUND" : game.id === "turret-defense" ? "HOLD THE LINE" : "GO! GO!"}</span>
+        <span className="game-art-word" aria-hidden="true">{game.id === "snake" ? "SCORE UP" : game.id === "memory-match" ? "FLIP IT" : game.id === "tic-tac-toe" ? "YOUR MOVE" : game.id === "guess-the-number" ? "THINK FAST" : game.id === "sky-gunner" ? "LOCK ON" : game.id === "space-shooter" ? "BLAST OFF" : game.id === "target-practice" ? "BULLSEYE" : game.id === "balloon-pop" ? "POP!" : game.id === "invaders" ? "WAVE INBOUND" : game.id === "turret-defense" ? "HOLD THE LINE" : game.id === "nitro-street-racing" ? "FULL THROTTLE" : "GO! GO!"}</span>
       </div>
       <div className="game-card-copy">
         <div className="game-card-title-line">

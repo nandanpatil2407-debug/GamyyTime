@@ -14,4 +14,5 @@ export const gameCovers: Partial<Record<GameId, string>> = {
   "balloon-pop": "/assets/games/balloon-pop-cover.svg",
   invaders: "/assets/games/invaders-cover.svg",
   "turret-defense": "/assets/games/turret-defense-cover.svg",
+  "nitro-street-racing": "/assets/games/nitro-street-racing-cover.svg",
 };

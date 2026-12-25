@@ -16,7 +16,7 @@ interface HomeProps {
 export default function Home({ favorites, onToggleFavorite }: HomeProps) {
   const [search, setSearch] = useState("");
   const navigate = useNavigate();
-  usePageMeta("Free Online Browser Games", "Play thirteen free browser games on GamyyTime, from Bubble Blast 3D and Sky Dash Runner to Snake and Memory Match — no downloads or account needed.");
+  usePageMeta("Free Online Browser Games", "Play fourteen free browser games on GamyyTime, including Nitro Street Racing, Bubble Blast 3D, Sky Dash Runner, Snake, and Memory Match — no downloads or account needed.");
   const recent = getRecentGames().map((entry) => games.find((game) => game.id === entry.gameId)).filter((game) => game !== undefined).slice(0, 3);
   const featured = [games[0], games[5], games[7]];
   const popular = [games[0], games[4], games[2]];
@@ -32,7 +32,7 @@ export default function Home({ favorites, onToggleFavorite }: HomeProps) {
       <section className="hero-section" aria-labelledby="hero-heading" data-testid="hero-section">
         <div className="hero-inner wrap">
           <div className="hero-copy">
-            <div className="hero-kicker" data-testid="hero-kicker"><span className="pulse-dot" /> THE ARCADE IS OPEN <span className="hero-kicker-divider" /> 13 FREE GAMES</div>
+            <div className="hero-kicker" data-testid="hero-kicker"><span className="pulse-dot" /> THE ARCADE IS OPEN <span className="hero-kicker-divider" /> 14 FREE GAMES</div>
             <h1 id="hero-heading" data-testid="hero-heading">LEVEL UP<br />YOUR GAMING<br /><span className="hero-emphasis">EXPERIENCE</span></h1>
             <p className="hero-tagline" data-testid="hero-tagline">Your next favorite game is one click away.</p>
             <p className="hero-description" data-testid="hero-description">Jump into quick arcade challenges, clever puzzles, and timeless classics. No downloads, no waiting — just play.</p>
@@ -53,7 +53,7 @@ export default function Home({ favorites, onToggleFavorite }: HomeProps) {
           <div className="hero-art-wrap">
             <div className="hero-art-glow" aria-hidden="true" />
             <div className="hero-visual" aria-label="Original Neon Snake arcade artwork" data-testid="hero-feature-card">
-              <div className="hero-visual-topline"><span className="hero-live"><span className="pulse-dot" /> ARCADE FAVORITE</span><span className="hero-visual-index">01 / 13</span></div>
+              <div className="hero-visual-topline"><span className="hero-live"><span className="pulse-dot" /> ARCADE FAVORITE</span><span className="hero-visual-index">01 / 14</span></div>
               <div className="hero-art-frame">
                 <img className="hero-art-image" src="/assets/hero-arcade.svg" alt="Neon Snake on a glowing purple and cyan arcade board" fetchPriority="high" decoding="async" width="900" height="520" />
                 <span className="hero-art-score" aria-hidden="true"><Sparkles size={14} /> +10 points</span>
@@ -62,7 +62,7 @@ export default function Home({ favorites, onToggleFavorite }: HomeProps) {
               <span className="hero-side-note" aria-hidden="true">PRESS START</span>
             </div>
             <div className="hero-float-card hero-float-top" aria-hidden="true"><span className="hero-float-icon"><Zap size={16} /></span><span><b>Instant play</b><small>No download needed</small></span></div>
-            <div className="hero-float-card hero-float-bottom" aria-hidden="true"><span className="hero-online-dot" /><span><b>13 games</b><small>Ready when you are</small></span></div>
+            <div className="hero-float-card hero-float-bottom" aria-hidden="true"><span className="hero-online-dot" /><span><b>14 games</b><small>Ready when you are</small></span></div>
           </div>
         </div>
       </section>

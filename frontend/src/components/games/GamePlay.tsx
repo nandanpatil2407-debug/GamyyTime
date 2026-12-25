@@ -6,6 +6,7 @@ import { TicTacToeGame } from "@/components/games/TicTacToeGame";
 import { WhackMoleGame } from "@/components/games/WhackMoleGame";
 import { SkyGunnerGame } from "@/components/games/SkyGunnerGame";
 import { ShootingGamesGame } from "@/components/games/ShootingGamesGame";
+import { NitroStreetRacingGame } from "@/components/games/NitroStreetRacingGame";
 
 export function GamePlay({ gameId, onScore }: { gameId: GameId; onScore: (score: number) => void }) {
   switch (gameId) {
@@ -17,6 +18,7 @@ export function GamePlay({ gameId, onScore }: { gameId: GameId; onScore: (score:
     case "sky-gunner": return <SkyGunnerGame onScore={onScore} />;
     case "sky-dash-runner": return <a className="button button-primary" href="/games/sky-dash-runner/index.html">Open Sky Dash Runner</a>;
     case "bubble-blast-3d": return <a className="button button-primary" href="/games/bubble-blast-3d/index.html">Open Bubble Blast 3D</a>;
+    case "nitro-street-racing": return <NitroStreetRacingGame />;
     case "space-shooter":
     case "target-practice":
     case "balloon-pop":

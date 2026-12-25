@@ -1260,6 +1260,19 @@ a { color: inherit; text-decoration: none; }
 @media (max-width: 760px) { .shooting-game-frame { height: 660px; } }
 @media (max-width: 430px) { .shooting-game-frame { height: 620px; } }
 
+.game-stage-body-nitro { min-height: 0; padding: 0; display: block; }
+.nitro-game-shell { width: 100%; min-width: 0; overflow: hidden; border-radius: 0 0 19px 19px; background: #14123a; }
+.nitro-game-frame { display: block; width: 100%; height: auto; min-height: 420px; aspect-ratio: 16 / 9; border: 0; background: #14123a; }
+.nitro-game-toolbar { min-height: 48px; padding: 7px 12px; display: flex; align-items: center; justify-content: space-between; gap: 12px; background: #14123a; }
+.nitro-game-toolbar .button { min-height: 32px; padding-inline: 12px; font-size: 10px; }
+.nitro-game-toolbar [role="status"] { color: #ff9aab; font-size: 10px; }
+.nitro-game-shell:fullscreen { width: 100vw; height: 100dvh; padding: 8px; display: flex; flex-direction: column; border-radius: 0; }
+.nitro-game-shell:fullscreen .nitro-game-frame { flex: 1; min-height: 0; aspect-ratio: auto; }
+@media (max-width: 560px) {
+  .nitro-game-frame { min-height: 390px; aspect-ratio: auto; }
+  .game-stage-body-nitro { padding: 0; }
+}
+
 /* Homepage heading and header search are intentionally last so they win over legacy page rules above. */
 .hero-copy h1 {
   max-width: 560px;

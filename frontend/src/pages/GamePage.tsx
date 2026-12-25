@@ -124,6 +124,18 @@ const instructions: Record<GameId, GameInstructions> = {
     scoring: "Matching bubbles awards points, with extra points for larger matches, combos, and dropped bubbles. Clear levels for a bonus.",
     ending: "The run ends when the ceiling reaches the danger line. Clear all bubbles in a level to continue.",
   },
+  "nitro-street-racing": {
+    introduction: "Race across three original tracks, pass checkpoints, and use nitro to beat the clock.",
+    about: "Nitro Street Racing is a 3D arcade racer with traffic, road barriers, checkpoint time bonuses, lap times, and touch controls.",
+    steps: ["Choose Harbor Loop, Dune Run, or Neon District.", "Use the gas and steering controls to stay on the road.", "Pass each checkpoint to earn extra time and nitro.", "Finish three laps before the timer reaches zero."],
+    keyboard: "Use Left / Right or A / D to steer, Up / W to accelerate, and Down / S to brake. Hold Space or Shift for nitro. Press P or Escape to pause and R to restart.",
+    mouse: "There are no mouse-specific gameplay controls.",
+    touch: "Use the on-screen arrows, Gas, Brake, and N₂O buttons to drive.",
+    objective: "Complete three laps before time runs out while avoiding traffic and barriers.",
+    tips: ["Stay near the center of the road to avoid losing speed.", "Use nitro on straights and collect checkpoint bonuses to extend your time."],
+    scoring: "Distance and checkpoints add points. Nitro increases distance points, near misses award bonuses, and crashes subtract points.",
+    ending: "The race is won after three laps. It ends in defeat if the timer reaches zero first.",
+  },
   "space-shooter": {
     introduction: "Dodge descending enemy ships and let your fighter’s automatic fire do the work.",
     about: "Enemies descend from the top of the playfield. Your ship fires automatically; you control its horizontal position.",
@@ -232,7 +244,7 @@ export default function GamePage({ favorites, onToggleFavorite }: GamePageProps)
         <div className="game-main-column">
           <section id="playable-game" className={`game-stage game-stage-${game.accent}`} aria-labelledby="game-title" data-testid="game-stage">
             <div className="game-stage-heading"><div><h1 id="game-title" data-testid="game-title">{game.title}</h1><p data-testid="game-description">{game.description}</p></div><div className="game-stage-actions"><button type="button" className={`icon-button game-favorite-button${isFavorite ? " is-favorite" : ""}`} onClick={() => onToggleFavorite(game.id)} aria-label={`${isFavorite ? "Remove from" : "Add to"} favorites`} aria-pressed={isFavorite} data-testid="game-favorite-toggle"><Bookmark size={17} fill={isFavorite ? "currentColor" : "none"} /></button><button type="button" className="button button-secondary game-page-restart" onClick={() => setRestartKey((key) => key + 1)} data-testid="game-restart-button"><RotateCcw size={15} /> Restart</button></div></div>
-            <div className="game-stage-body" data-testid="game-stage-body"><GamePlay key={`${game.id}-${restartKey}`} gameId={game.id} onScore={handleScore} /></div>
+            <div className={`game-stage-body${game.id === "nitro-street-racing" ? " game-stage-body-nitro" : ""}`} data-testid="game-stage-body"><GamePlay key={`${game.id}-${restartKey}`} gameId={game.id} onScore={handleScore} /></div>
             <div className="game-stage-bottom"><span data-testid="game-controls-hint">Keyboard, mouse, and touch controls are in the guide below.</span><span className="game-best-score" data-testid="game-best-score"><Trophy size={14} /> Best <b>{bestScore}</b></span></div>
           </section>
           <section className="game-guide" aria-labelledby="instruction-title" data-testid="game-instructions-panel">
